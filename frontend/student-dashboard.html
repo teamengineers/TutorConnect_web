@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Dashboard – TutorConnect</title>
+</head>
+<body data-page="studentDashboard">
+  <div class="app">
+    <aside class="sidebar" data-nav="student" data-active="home"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="student"></header>
+      <main class="content">
+        <h1 class="page-title">Hello, <span data-username>Tanvir</span>! 👋</h1>
+        <p class="page-sub">Here's what's happening with your learning journey.</p>
+
+        <section class="banner" aria-label="Find a tutor">
+          <div>
+            <h2>Find Your Perfect Tutor</h2>
+            <p>Get personalized tutor recommendations based on your needs.</p>
+            <a class="btn btn-primary" href="tutors.html">Find Tutor</a>
+          </div>
+          <svg viewBox="0 0 200 120" aria-hidden="true">
+            <rect x="52" y="14" width="96" height="92" rx="10" fill="#fff" stroke="#BFDBFE"/>
+            <rect x="66" y="30" width="44" height="6" rx="3" fill="#BFDBFE"/><rect x="66" y="44" width="68" height="6" rx="3" fill="#DBEAFE"/><rect x="66" y="58" width="60" height="6" rx="3" fill="#DBEAFE"/>
+            <circle cx="122" cy="84" r="12" fill="#10B981"/><path d="m116 84 4 4 8-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <g transform="rotate(38 158 60)"><rect x="150" y="20" width="16" height="70" rx="3" fill="#2563EB"/><path d="M150 90h16l-8 16z" fill="#FBBF24"/><rect x="150" y="20" width="16" height="10" rx="3" fill="#60A5FA"/></g>
+            <circle cx="30" cy="40" r="6" fill="#BFDBFE"/><circle cx="176" cy="20" r="4" fill="#FDE68A"/>
+          </svg>
+        </section>
+
+        <section class="stats" aria-label="Summary">
+          <div class="card stat"><span class="ico tone-blue"><i data-icon="book"></i></span><span class="lbl">Active Tuition</span><span class="val">2</span></div>
+          <div class="card stat"><span class="ico tone-pink"><i data-icon="clock"></i></span><span class="lbl">Pending Requests</span><span class="val">1</span></div>
+          <div class="card stat"><span class="ico tone-green"><i data-icon="heart"></i></span><span class="lbl">Favorite Tutors</span><span class="val">5</span></div>
+          <div class="card stat"><span class="ico tone-amber"><i data-icon="calendar"></i></span><span class="lbl">Upcoming Classes</span><span class="val">3</span></div>
+        </section>
+
+        <section class="card panel" aria-labelledby="upH">
+          <div class="panel-head"><h3 id="upH">Upcoming Classes</h3><a class="link" href="view.html?v=classes">View All</a></div>
+          <div class="class-item"><span class="av" data-avatar="Nusrat Jahan" style="--s:44px"></span><div class="info"><b>Mathematics</b><p>Today, 7:00 PM - 8:00 PM</p><p>With Nusrat Jahan</p></div><a class="btn btn-outline btn-sm" href="chat.html?tutor=1">Message</a></div>
+          <div class="class-item"><span class="av" data-avatar="Tanvir Ahmed" style="--s:44px"></span><div class="info"><b>Physics</b><p>Tomorrow, 6:00 PM - 7:00 PM</p><p>With Tanvir Ahmed</p></div><a class="btn btn-outline btn-sm" href="chat.html?tutor=2">Message</a></div>
+          <div class="class-item"><span class="av" data-avatar="Sadia Rahman" style="--s:44px"></span><div class="info"><b>English</b><p>Fri, 5:00 PM - 6:00 PM</p><p>With Sadia Rahman</p></div><a class="btn btn-outline btn-sm" href="chat.html?tutor=3">Message</a></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

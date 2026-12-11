@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Tutor Verification – TutorConnect Admin</title>
+</head>
+<body data-page="verification">
+  <div class="app">
+    <aside class="sidebar" data-nav="admin" data-active="verification"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="admin"></header>
+      <main class="content">
+        <h1 class="page-title">Tutor Verification</h1>
+        <p class="page-sub">Check identity, qualification and certificates before a tutor gets the Verified badge.</p>
+        <section class="card" style="margin-top:20px;overflow:hidden">
+          <div class="ptabs" role="tablist">
+            <button role="tab" data-tab="pending" class="active">Pending (<span id="cPending">8</span>)</button>
+            <button role="tab" data-tab="approved">Approved (<span id="cApproved">42</span>)</button>
+            <button role="tab" data-tab="rejected">Rejected (<span id="cRejected">3</span>)</button>
+          </div>
+          <div id="vlist"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

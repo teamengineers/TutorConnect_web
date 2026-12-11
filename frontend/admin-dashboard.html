@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Admin Dashboard – TutorConnect</title>
+</head>
+<body data-page="admin">
+  <div class="app">
+    <aside class="sidebar" data-nav="admin" data-active="dashboard"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="admin"></header>
+      <main class="content">
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-sub">Overview of the platform</p>
+
+        <section class="stats" aria-label="Platform totals">
+          <div class="card stat"><span class="lbl">Total Students</span><span class="val">1,250</span></div>
+          <div class="card stat"><span class="lbl">Total Tutors</span><span class="val">340</span></div>
+          <div class="card stat"><span class="lbl">Verified Tutors</span><span class="val">280</span></div>
+          <div class="card stat"><span class="lbl">Active Tuitions</span><span class="val">190</span></div>
+        </section>
+
+        <!-- pending moderation work (numbers are filled in by P.admin) -->
+        <section class="stats" aria-label="Pending approvals" style="margin-top:0">
+          <a class="card stat" href="tutor-verification.html"><span class="lbl">Pending Tutor Verifications</span><span class="val" id="pendVerif">–</span></a>
+          <a class="card stat" href="view.html?v=certificates"><span class="lbl">Pending Student Certificates</span><span class="val" id="pendCert">–</span></a>
+          <a class="card stat" href="view.html?v=reports&status=open"><span class="lbl">Open Reports</span><span class="val" id="openReports">–</span></a>
+        </section>
+
+        <div class="admin-grid">
+          <section class="card chart" aria-labelledby="roH">
+            <div class="panel-head"><h3 id="roH">Revenue Overview</h3>
+              <select class="select" id="range" aria-label="Revenue period"><option value="month">This Month</option><option value="last">Last Month</option><option value="year">This Year</option></select>
+            </div>
+            <div class="big"><span id="revTotal">৳ 42,500</span><small>Total Revenue</small></div>
+            <div id="chart"></div>
+          </section>
+          <section class="card panel" aria-labelledby="raH">
+            <div class="panel-head"><h3 id="raH">Recent Activities</h3></div>
+            <div id="activity">
+            <div class="act"><span class="ico tone-blue"><i data-icon="user"></i></span><div><b>New tutor registration</b><small>Sadia Rahman • 2 hours ago</small></div></div>
+            <div class="act"><span class="ico tone-amber"><i data-icon="file"></i></span><div><b>Tuition request received</b><small>From Rakib Ahmed • 3 hours ago</small></div></div>
+            <div class="act"><span class="ico tone-green"><i data-icon="wallet"></i></span><div><b>Payment received</b><small>৳ 5,000 from Rakib Ahmed • 5 hours ago</small></div></div>
+            <div class="act"><span class="ico tone-red"><i data-icon="flag"></i></span><div><b>User reported</b><small>Reported: Ahmed Hasan • Yesterday</small></div></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

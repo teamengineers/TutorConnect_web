@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Tutor Dashboard – TutorConnect</title>
+</head>
+<body data-page="tutorDashboard">
+  <div class="app">
+    <aside class="sidebar" data-nav="tutor" data-active="dashboard"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="tutor"></header>
+      <main class="content">
+        <h1 class="page-title">Hello, <span data-username>Nusrat Jahan</span>! 👋</h1>
+        <p class="page-sub">Here's an overview of your tutoring journey.</p>
+
+        <section class="stats" aria-label="Summary">
+          <div class="card stat"><span class="lbl">Total Students</span><span class="val">8</span></div>
+          <div class="card stat"><span class="lbl">Active Tuition</span><span class="val">5</span></div>
+          <div class="card stat"><span class="lbl">Total Earnings</span><span class="val">৳ 18,500</span></div>
+          <div class="card stat"><span class="lbl">Average Rating</span><span class="val">4.8</span></div>
+        </section>
+
+        <div class="two-col">
+          <section class="card panel" aria-labelledby="ucH">
+            <div class="panel-head"><h3 id="ucH">Upcoming Classes</h3><a class="link" href="view.html?v=students">View All</a></div>
+            <div class="class-item"><span class="ci-ico tone-blue"><i data-icon="book"></i></span><div class="info"><b>Mathematics</b><p>Today, 7:00 PM - 8:00 PM</p><p>With Tanvir Ahmed</p></div><button class="btn btn-outline btn-sm" data-join>Join Class</button></div>
+            <div class="class-item"><span class="ci-ico tone-amber"><i data-icon="book"></i></span><div class="info"><b>Physics</b><p>Tomorrow, 6:00 PM - 7:00 PM</p><p>With Rafiq Islam</p></div><button class="btn btn-outline btn-sm" data-join>Join Class</button></div>
+          </section>
+          <section class="card panel" aria-labelledby="rrH">
+            <div class="panel-head"><h3 id="rrH">Recent Reviews</h3><a class="link" href="view.html?v=reviews">View All</a></div>
+            <div class="review"><span class="av" data-avatar="Rakib Ahmed" style="--s:38px"></span><div style="flex:1"><div class="head">Rakib Ahmed<span class="rate"><i data-icon="star" class="fill star ic-sm"></i>5.0</span></div><p>Very good teacher. Explained concepts clearly!</p></div></div>
+            <div class="review"><span class="av" data-avatar="Sadia Islam" style="--s:38px"></span><div style="flex:1"><div class="head">Sadia Islam<span class="rate"><i data-icon="star" class="fill star ic-sm"></i>4.5</span></div><p>Highly recommend!</p></div></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

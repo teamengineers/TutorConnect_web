@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tutor Profile | TutorConnect</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = { theme: { extend: { colors: {
+  ink: '#0F2A5C', inkdeep: '#081A3D', paper: '#F3F7FE', panel: '#FFFFFF', rule: '#D6E4FB',
+  marigold: '#2563EB', marigolddeep: '#1D4ED8', moss: '#1D4ED8', brand: '#2563EB', branddeep: '#1D4ED8', mint: '#EFF6FF' },
+  fontFamily: { serif: ['Poppins','system-ui','sans-serif'], sans: ['Inter','system-ui','sans-serif'], heading: ['Poppins','system-ui','sans-serif'] } } } };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #F3F7FE; }
+  .timeline-line::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 4px; bottom: 4px;
+    width: 2px;
+    background: #D6E4FB;
+  }
+  #tabNav { gap: 0; border-bottom: 1px solid #D6E4FB; }
+  #tabNav .tab-btn { padding: 14px 24px; font-size: 16px; font-weight: 600; color: #1F2A44; border-bottom: 0; margin-bottom: -1px; }
+  #tabNav .tab-btn:hover { color: #3A36A8; }
+  #tabNav .tab-btn[aria-selected="true"] { background: #3A36A8; color: #fff; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+  .star-fill { color: #F59E0B; }
+  .star-empty { color: #D6E4FB; }
+  ::-webkit-scrollbar { height: 6px; width: 6px; }
+  ::-webkit-scrollbar-thumb { background: #D6E4FB; border-radius: 4px; }
+  .slot-free { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1D4ED8; }
+  .slot-booked { background: #F1F5FB; border: 1px dashed #D6E4FB; color: #94A3B8; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body class="font-sans text-ink antialiased">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rule">
+  <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg text-branddeep"><span class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center text-sm">TC</span>TutorConnect</a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+      <a href="index.html" class="hover:text-branddeep">Home</a>
+      <a href="tutors.html" class="text-branddeep font-semibold">Find Tutors</a>
+      <a href="categories.html" class="hover:text-branddeep">Categories</a>
+      <a href="tuition-jobs.html" class="hover:text-branddeep">Tuition Jobs</a>
+      <a href="request-tutor.html" class="hover:text-branddeep">Request Tutor</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="login.html" class="text-sm font-semibold text-branddeep hover:underline">Login</a>
+      <a href="register.html" class="bg-brand hover:bg-branddeep text-white text-sm font-semibold rounded-full px-5 py-2.5 transition-colors">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-6xl mx-auto px-5 pt-4">
+  <a href="tutors.html" class="inline-flex items-center gap-1.5 text-sm text-ink/60 hover:text-ink">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    Back to search
+  </a>
+</div>
+
+<!-- ============ HEADER (photo left, about card right) ============ -->
+<section class="max-w-6xl mx-auto px-5 pt-8 pb-2 grid grid-cols-1 lg:grid-cols-[340px_1fr] gap-8 items-start">
+  <div class="text-center">
+    <img id="tutorPhoto" src="" alt="" class="w-52 h-52 sm:w-56 sm:h-56 rounded-full object-cover mx-auto border-[5px] border-white shadow-lg ring-[6px] ring-[#5B5BF0]" />
+    <h1 id="tutorName" class="mt-5 font-heading font-bold text-3xl text-ink">Tutor name</h1>
+    <div id="badgeRow" class="mt-2 flex flex-wrap justify-center gap-1.5"></div>
+    <p id="tutorHeadline" class="mt-2 text-[17px] text-[#3B6FE0] leading-snug">Subject tutor</p>
+    <div class="mt-4 space-y-1.5 text-[15px] text-ink/80">
+      <p><b class="text-ink">Location:</b> <span id="tutorLoc">—</span></p>
+      <p><b class="text-ink">Teaching mode:</b> <span id="tutorMode">—</span></p>
+      <p><b class="text-ink">Fee:</b> <span id="statFee">—</span></p>
+      <p><b class="text-ink">Experience:</b> <span id="statExperience">—</span></p>
+      <p><b class="text-ink">Response:</b> <span id="statResponse">—</span></p>
+    </div>
+    <div class="mt-3 flex items-center justify-center gap-1.5 text-sm">
+      <span id="ratingStars" class="flex text-[15px]"></span>
+      <span id="ratingAvg" class="font-semibold text-ink">0.0</span>
+      <span id="ratingCount" class="text-ink/60">(0 reviews)</span>
+    </div>
+    <div id="catChips" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
+    <div class="mt-4 flex flex-wrap justify-center gap-2">
+      <button id="favBtn" class="inline-flex items-center gap-1.5 border border-rule bg-white rounded-full px-4 py-2 text-sm font-medium hover:border-brand hover:text-branddeep">♡ Save</button>
+      <button id="shareBtn" class="inline-flex items-center gap-1.5 border border-rule bg-white rounded-full px-4 py-2 text-sm font-medium hover:border-brand hover:text-branddeep">↗ Share</button>
+      <a id="msgBtn" href="chat.html" class="inline-flex items-center gap-1.5 border border-rule bg-white rounded-full px-4 py-2 text-sm font-medium hover:border-brand hover:text-branddeep">✉ Message</a>
+      <button id="reportBtn" class="inline-flex items-center gap-1.5 border border-rule bg-white rounded-full px-4 py-2 text-sm font-medium text-red-600 hover:border-red-400">⚑ Report</button>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-rule shadow-sm p-7 sm:p-8 lg:min-h-[420px]">
+    <h2 class="font-heading font-semibold text-xl text-ink mb-3">About me</h2>
+    <p id="bioText" class="text-[16px] leading-8 text-ink/80"></p>
+    <div id="statTiles" class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+  </div>
+</section>
+
+<!-- ============ MAIN LAYOUT ============ -->
+<main class="max-w-6xl mx-auto px-5 py-8 grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-8 items-start">
+
+  <!-- LEFT: Tabs -->
+  <section>
+    <nav class="flex overflow-x-auto text-sm" role="tablist" id="tabNav">
+      <button class="tab-btn whitespace-nowrap" data-tab="overview" role="tab" aria-selected="true">Overview</button>
+      <button class="tab-btn whitespace-nowrap" data-tab="education" role="tab" aria-selected="false">Education &amp; Credentials</button>
+      <button class="tab-btn whitespace-nowrap" data-tab="subjects" role="tab" aria-selected="false">Subjects &amp; Pricing</button>
+      <button class="tab-btn whitespace-nowrap" data-tab="availability" role="tab" aria-selected="false">Availability</button>
+      <button class="tab-btn whitespace-nowrap" data-tab="reviews" role="tab" aria-selected="false">Ratings &amp; Reviews</button>
+    </nav>
+
+    <!-- OVERVIEW -->
+    <div class="tab-panel active pt-6 space-y-6" data-panel="overview">
+      <div id="quickFacts" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="tab-panel pt-6" data-panel="education">
+      <h2 class="font-serif text-xl text-ink mb-4">Education</h2>
+      <ol id="educationTimeline" class="relative timeline-line pl-6 space-y-6"></ol>
+
+      <h2 class="font-serif text-xl text-ink mt-10 mb-4">Certifications</h2>
+      <div id="certGrid" class="grid sm:grid-cols-2 gap-3"></div>
+    </div>
+
+    <!-- SUBJECTS & PRICING -->
+    <div class="tab-panel pt-6" data-panel="subjects">
+      <h2 class="font-serif text-xl text-ink mb-4">Subjects &amp; fee packages</h2>
+      <div id="subjectList" class="divide-y divide-rule border-t border-b border-rule"></div>
+    </div>
+
+    <!-- AVAILABILITY -->
+    <div class="tab-panel pt-6" data-panel="availability">
+      <h2 class="font-serif text-xl text-ink mb-1">Weekly availability</h2>
+      <p class="text-sm text-ink/60 mb-4">Times shown in Dhaka time (GMT+6). Blue slots are open for booking.</p>
+      <div id="availabilityGrid" class="grid grid-cols-7 gap-2 text-xs"></div>
+      <div class="flex gap-4 mt-4 text-xs text-ink/60">
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm slot-free inline-block"></span> Open</span>
+        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm slot-booked inline-block"></span> Not available</span>
+      </div>
+    </div>
+
+    <!-- REVIEWS -->
+    <div class="tab-panel pt-6" data-panel="reviews">
+      <div class="flex flex-col sm:flex-row gap-8 pb-6 border-b border-rule">
+        <div class="text-center sm:text-left shrink-0">
+          <div class="font-serif text-5xl text-ink" id="reviewsAvgBig">4.8</div>
+          <div class="flex justify-center sm:justify-start text-sm mt-1" id="reviewsAvgStars"></div>
+          <div class="text-sm text-ink/60 mt-1" id="reviewsCountBig">132 reviews</div>
+        </div>
+        <div class="flex-1 space-y-1.5" id="distributionBars"></div>
+      </div>
+
+      <div class="flex items-center justify-between mt-6 mb-4">
+        <h2 class="font-serif text-xl text-ink">Student feedback</h2>
+        <button id="openReviewModal" class="text-sm font-medium text-ink border border-rule rounded-md px-3.5 py-2 hover:border-ink/40">Write a review</button>
+      </div>
+      <ul id="reviewList" class="space-y-5"></ul>
+    </div>
+  </section>
+
+  <!-- RIGHT: Sticky booking sidebar -->
+  <aside class="lg:sticky lg:top-6" id="book">
+    <div class="bg-panel border border-rule rounded-lg p-5 shadow-sm">
+      <div class="flex items-baseline gap-1">
+        <span class="font-serif text-3xl text-ink" id="sidebarFee">৳800</span>
+        <span class="text-ink/50 text-sm">/ month</span>
+      </div>
+      <p class="text-xs text-ink/50 mt-0.5">Monthly fee · trial class first, pay after the tutor confirms</p>
+
+      <label class="block text-xs font-medium text-ink/70 mt-5 mb-1.5">Subject</label>
+      <select id="subjectSelect" class="w-full border border-rule rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-300"></select>
+
+      <label class="block text-xs font-medium text-ink/70 mt-4 mb-1.5">Preferred slot</label>
+      <select id="slotSelect" class="w-full border border-rule rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-300"></select>
+
+      <button id="bookTrialBtn" class="w-full mt-5 border border-ink text-ink rounded-md py-2.5 text-sm font-medium hover:bg-ink hover:text-white transition-colors">
+        Book trial class
+      </button>
+      <button id="hireNowBtn" class="w-full mt-2.5 bg-brand text-white rounded-md py-2.5 text-sm font-medium hover:bg-marigolddeep transition-colors">
+        Hire tutor now
+      </button>
+
+      <p class="text-xs text-ink/50 mt-4 text-center">No payment until the tutor confirms</p>
+    </div>
+  </aside>
+</main>
+
+<section class="max-w-6xl mx-auto px-5 pb-12">
+  <h2 class="font-serif text-xl text-ink mb-4">Similar tutors you may like</h2>
+  <div id="similar" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+</section>
+
+<!-- ============ REVIEW MODAL ============ -->
+<div id="reportModal" class="fixed inset-0 bg-inkdeep/40 hidden items-center justify-center p-4 z-50">
+  <div class="bg-white rounded-xl shadow-xl w-full max-w-md p-6">
+    <h3 class="font-heading font-semibold text-lg text-ink mb-1">Report this tutor</h3>
+    <p class="text-sm text-ink/60 mb-4">Tell our admin team what went wrong. We review every report.</p>
+    <label class="block text-sm font-medium mb-1" for="reportReason">Reason</label>
+    <select id="reportReason" class="w-full border border-rule rounded-md px-3 py-2 text-sm bg-white mb-3">
+      <option value="fraud">Fraud</option><option value="fake profile">Fake profile</option><option value="misbehaviour">Misbehaviour</option><option value="no show">No show</option><option value="other">Other</option>
+    </select>
+    <label class="block text-sm font-medium mb-1" for="reportDetails">Details</label>
+    <textarea id="reportDetails" rows="4" maxlength="1000" class="w-full border border-rule rounded-md px-3 py-2 text-sm mb-5" placeholder="Describe the problem..."></textarea>
+    <div class="flex gap-3">
+      <button id="cancelReport" class="flex-1 border border-rule rounded-md py-2 text-sm font-medium hover:border-ink/40">Cancel</button>
+      <button id="submitReport" class="flex-1 bg-red-600 text-white rounded-md py-2 text-sm font-medium hover:bg-red-700">Send report</button>
+    </div>
+  </div>
+</div>
+
+<div id="reviewModal" class="fixed inset-0 bg-inkdeep/40 hidden items-center justify-center p-4 z-50">
+  <div class="bg-panel rounded-lg max-w-md w-full p-6">
+    <h3 class="font-serif text-xl text-ink mb-4">Write a review</h3>
+    <label class="block text-xs font-medium text-ink/70 mb-1.5">Your rating (applied to teaching, communication & punctuality)</label>
+    <div id="starPicker" class="flex gap-1 text-2xl mb-4"></div>
+    <label class="block text-xs font-medium text-ink/70 mb-1.5">Comment</label>
+    <textarea id="reviewerComment" rows="3" class="w-full border border-rule rounded-md px-3 py-2 text-sm mb-5" placeholder="Share how the sessions went..."></textarea>
+    <div class="flex gap-3">
+      <button id="cancelReview" class="flex-1 border border-rule rounded-md py-2 text-sm font-medium hover:border-ink/40">Cancel</button>
+      <button id="submitReview" class="flex-1 bg-ink text-white rounded-md py-2 text-sm font-medium hover:bg-inkdeep">Submit review</button>
+    </div>
+  </div>
+</div>
+
+<footer class="bg-white border-t border-rule">
+  <div class="max-w-7xl mx-auto px-5 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+    <div>
+      <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg text-branddeep">
+        <span class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center text-sm">TC</span>
+        TutorConnect
+      </a>
+      <p class="text-sm text-ink/60 mt-4 max-w-xs leading-relaxed">
+        Find the best tutors in your area for home and online tuitions. Connecting students with verified teachers for better learning.
+      </p>
+      <div class="flex gap-3 mt-5">
+        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-full bg-mint text-branddeep flex items-center justify-center hover:bg-brand hover:text-white transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7h2.4l.4-3H13.5V9c0-.9.2-1.5 1.6-1.5h1.4V4.8C16.2 4.7 15.2 4.6 14 4.6c-2.4 0-4 1.5-4 4.1V11H7.5v3H10v7h3.5z"/></svg>
+        </a>
+        <a href="mailto:hello@tutorconnect.example" aria-label="Email" class="w-9 h-9 rounded-full bg-mint text-branddeep flex items-center justify-center hover:bg-brand hover:text-white transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <h4 class="font-heading font-bold text-ink mb-4">Quick Links</h4>
+      <ul class="space-y-2.5 text-sm text-ink/60">
+        <li><a href="categories.html" class="hover:text-branddeep">Categories</a></li>
+        <li><a href="tuition-jobs.html" class="hover:text-branddeep">Tuition Jobs</a></li>
+        <li><a href="request-tutor.html" class="hover:text-branddeep">Tutor Request</a></li>
+        <li><a href="tutors.html" class="hover:text-branddeep">Find Tutors</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-heading font-bold text-ink mb-4">Support</h4>
+      <ul class="space-y-2.5 text-sm text-ink/60">
+        <li><a href="info.html#about" class="hover:text-branddeep">About Us</a></li>
+        <li><a href="info.html#contact" class="hover:text-branddeep">Contact Us</a></li>
+        <li><a href="info.html#faq" class="hover:text-branddeep">FAQ</a></li>
+        <li><a href="register.html" class="hover:text-branddeep">Registration</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="font-heading font-bold text-ink mb-4">Contact Info</h4>
+      <ul class="space-y-3 text-sm text-ink/60">
+        <li class="flex items-center gap-2.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-brand shrink-0"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z" stroke="currentColor" stroke-width="1.6"/></svg>
+          +8801XXXXXXXXX
+        </li>
+        <li class="flex items-center gap-2.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-brand shrink-0"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 7l9 6 9-6" stroke="currentColor" stroke-width="1.6"/></svg>
+          support@tutorconnect.example
+        </li>
+        <li class="flex items-center gap-2.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="text-brand shrink-0"><path d="M12 21s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9" r="2.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          Dhaka, Bangladesh
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-rule">
+    <div class="max-w-7xl mx-auto px-5 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink/50">
+      <p>© 2026 TutorConnect. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="info.html#terms" class="hover:text-branddeep">Terms of Service</a>
+        <a href="info.html#privacy" class="hover:text-branddeep">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/data.js"></script>
+<script>
+/* ============================================================
+   Tutor profile — design from "tutorconnect-fixed", data from the
+   full-stack backend (GET /api/tutors/:id, /api/reviews, /api/requests)
+============================================================ */
+const params = new URLSearchParams(window.location.search);
+const TUTOR_ID = params.get('id');
+let currentTutor = null;
+let currentRaw = null;
+
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function notify(msg, bad) {
+  let t = document.getElementById('toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'toast';
+    t.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] max-w-sm text-sm text-white rounded-lg px-4 py-3 shadow-lg transition-opacity';
+    document.body.appendChild(t);
+  }
+  t.style.background = bad ? '#DC2626' : '#1D4ED8';
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(t._h);
+  t._h = setTimeout(() => (t.style.opacity = '0'), 3800);
+}
+
+function avatarUri(name) {
+  const ini = (name || 'T').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><rect width="160" height="160" fill="url(#g)"/><text x="80" y="102" font-family="Poppins,Arial,sans-serif" font-size="64" font-weight="600" fill="#fff" text-anchor="middle">${esc(ini)}</text></svg>`;
+  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+}
+
+/* ---------- API response -> view model ---------- */
+function adapt(t, reviews) {
+  const modes = (t.modes || []).map((m) => m.toLowerCase());
+  const mode = modes.length > 1 ? 'both' : (modes[0] || 'both');
+  const g = t.grades || [5, 12];
+  const subjects = [{ subjectName: t.subject, gradeLevels: [`Class ${g[0]}–${g[1]}`], monthlyFee: t.fee, mode }]
+    .concat((t.more || []).map((m) => ({ subjectName: m[0], gradeLevels: [m[1] || ''], monthlyFee: t.fee, mode })));
+
+  const byDay = {};
+  (t.availability || []).forEach((a) => { (byDay[a.day] = byDay[a.day] || []).push({ start: a.from, end: a.to }); });
+  const availability = Object.entries(byDay).map(([day, slots]) => ({ day, slots }));
+
+  const dist = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  (reviews || []).forEach((r) => { const k = Math.min(5, Math.max(1, Math.round(r.rating))); dist[k]++; });
+
+  const certs = (t.certificates || []).map((c) => ({ name: c.title, issuer: c.file ? 'Uploaded certificate' : '' }));
+  const v = t.verification || {};
+  if (v.identity) certs.push({ name: 'Identity verified', issuer: 'TutorConnect' });
+  if (v.qualification) certs.push({ name: 'Qualification verified', issuer: 'TutorConnect' });
+
+  return {
+    id: t.id, userId: t.userId, badges: t.badges || [], promiseKept: t.promiseKept ?? null, promiseTotal: t.promiseTotal || 0, categories: t.categories || [], joined: t.joined,
+    user: { name: t.name, avatarUrl: t.photo || avatarUri(t.name), fallback: avatarUri(t.name) },
+    headline: `${t.subject} Tutor${t.edu ? ' – ' + t.edu : ''}`,
+    modes: t.modes || [],
+    bio: t.bio || 'This tutor has not added a bio yet.',
+    education: (t.edu || t.university) ? [{ degree: t.edu || 'Education', institution: t.university || '' }] : [],
+    certifications: certs,
+    experience: { years: t.exp || 0 },
+    subjects, availability,
+    fee: t.fee, location: t.location, grades: g,
+    responseTime: `${t.response || 0}% response rate`,
+    verified: !!t.verified,
+    completed: t.completed || 0,
+    ratings: { average: t.rating || 0, totalReviews: t.reviews || (reviews || []).length, distribution: dist },
+    recentReviews: (reviews || []).map((r) => ({ studentName: r.name, rating: r.rating, comment: r.text, createdAt: r.when })),
+  };
+}
+
+/* ---------- rendering ---------- */
+function starsMarkup(rating, size = 15) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    const filled = i <= Math.round(rating);
+    html += `<svg width="${size}" height="${size}" viewBox="0 0 20 20" class="${filled ? 'star-fill' : 'star-empty'}" fill="currentColor"><path d="M10 1.5l2.6 5.6 6.1.6-4.6 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L1.3 7.7l6.1-.6L10 1.5z"/></svg>`;
+  }
+  return html;
+}
+
+function renderHeader(t) {
+  document.title = `${t.user.name} — ${t.subjects[0].subjectName} Tutor | TutorConnect`;
+  const ph = document.getElementById('tutorPhoto');
+  ph.onerror = () => { ph.onerror = null; ph.src = t.user.fallback; };
+  ph.src = t.user.avatarUrl;
+  const B = { genius: ['★ Genius', 'bg-amber-300 text-amber-900'], verified: ['✔ Verified', 'bg-blue-100 text-blue-700'], new: ['✦ New teacher', 'bg-green-100 text-green-700'] };
+  document.getElementById('badgeRow').innerHTML = t.badges.map((b) => `<span class="text-xs font-semibold rounded-full px-2.5 py-1 ${B[b][1]}">${B[b][0]}</span>`).join('')
+    // Promise Tracker badge: only present when enough students reviewed this tutor's promises
+    + (t.promiseKept != null ? `<span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-violet-100 text-violet-800" title="${t.promiseTotal} promises reviewed by students">🤝 Promise Kept: ${t.promiseKept}%</span>` : '');
+  document.getElementById('catChips').innerHTML = t.categories.map((c) => `<a href="tutors.html?category=${encodeURIComponent(c)}" class="text-[11px] bg-white border border-rule text-ink/70 rounded-full px-2.5 py-1 hover:border-brand">${esc(c)}</a>`).join('');
+  document.getElementById('statTiles').innerHTML = [[t.completed, 'Tuitions done'], [Number(t.ratings.average).toFixed(1) + ' ★', 'Rating'], [t.experience.years + ' yrs', 'Experience'], [t.responseTime.replace(' response rate', ''), 'Response']]
+    .map(([n, l]) => `<div class="bg-white border border-rule rounded-xl px-3 py-2.5 text-center"><div class="font-semibold text-ink">${esc(n)}</div><div class="text-[11px] text-ink/50">${l}</div></div>`).join('');
+  document.getElementById('msgBtn').href = 'chat.html?tutor=' + encodeURIComponent(t.id);
+  document.getElementById('tutorName').textContent = t.user.name;
+  document.getElementById('tutorHeadline').textContent = t.headline;
+  document.getElementById('ratingStars').innerHTML = starsMarkup(t.ratings.average);
+  document.getElementById('ratingAvg').textContent = Number(t.ratings.average).toFixed(1);
+  document.getElementById('ratingCount').textContent = `(${t.ratings.totalReviews} reviews)`;
+  document.getElementById('statFee').innerHTML = `৳${t.fee}<span class="text-ink/50"> / month</span>`;
+  document.getElementById('statResponse').textContent = t.responseTime;
+  document.getElementById('statExperience').textContent = `${t.experience.years} years experience`;
+  document.getElementById('sidebarFee').textContent = `৳${t.fee}`;
+  document.getElementById('tutorLoc').textContent = t.location || '—';
+  document.getElementById('tutorMode').textContent = (t.modes || []).join(' + ') || '—';
+}
+
+function renderOverview(t) {
+  document.getElementById('bioText').textContent = t.bio;
+  document.getElementById('quickFacts').innerHTML = [
+    ['Location', t.location], ['Classes', `Class ${t.grades[0]}–${t.grades[1]}`],
+    ['Completed tuitions', t.completed], ['Experience', `${t.experience.years} years`],
+  ].map(([k, v]) => `<div class="border border-rule rounded-lg p-3 bg-white"><div class="text-xs text-ink/50">${k}</div><div class="font-medium text-ink mt-0.5">${esc(v)}</div></div>`).join('');
+}
+
+function renderEducation(t) {
+  document.getElementById('educationTimeline').innerHTML = t.education.length
+    ? t.education.map((e) => `
+      <li class="relative">
+        <span class="absolute -left-6 top-1 w-4 h-4 rounded-full bg-marigold border-2 border-paper"></span>
+        ${e.passingYear ? `<div class="text-sm text-ink/50">${e.passingYear}</div>` : ''}
+        <div class="font-medium text-ink">${esc(e.degree)}</div>
+        <div class="text-sm text-ink/70">${esc(e.institution)}</div>
+      </li>`).join('')
+    : '<li class="text-sm text-ink/50">No education details added yet.</li>';
+
+  document.getElementById('certGrid').innerHTML = t.certifications.length
+    ? t.certifications.map((c) => `
+    <div class="border border-rule rounded-lg p-4 bg-white">
+      <div class="font-medium text-ink text-sm">${esc(c.name)}</div>
+      <div class="text-xs text-ink/60 mt-1">${esc(c.issuer || '')}</div>
+    </div>`).join('')
+    : '<p class="text-sm text-ink/50">No certificates uploaded yet.</p>';
+}
+
+function renderSubjects(t) {
+  document.getElementById('subjectList').innerHTML = t.subjects.map((s) => `
+    <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <div class="font-medium text-ink">${esc(s.subjectName)}</div>
+        <div class="text-xs text-ink/60 mt-1">${esc(s.gradeLevels.join(' · '))} — ${esc(s.mode)}</div>
+      </div>
+      <div class="text-right">
+        <div class="text-ink font-medium">৳${s.monthlyFee}<span class="text-ink/50 text-sm">/month</span></div>
+      </div>
+    </div>`).join('');
+}
+
+const DAYS = ['Sat', 'Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+function renderAvailability(t) {
+  const byDay = Object.fromEntries(t.availability.map((a) => [a.day, a]));
+  document.getElementById('availabilityGrid').innerHTML = DAYS.map((day) => {
+    const e = byDay[day];
+    const has = e && e.slots.length;
+    const label = has ? e.slots.map((s) => `${s.start}–${s.end}`).join('<br>') : '—';
+    return `
+      <div class="flex flex-col rounded-md overflow-hidden border border-rule">
+        <div class="bg-ink text-white text-center py-1.5 font-medium">${day}</div>
+        <div class="flex-1 flex items-center justify-center p-2 text-center rounded-b-md ${has ? 'slot-free' : 'slot-booked opacity-40'}">${label}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderReviews(t) {
+  document.getElementById('reviewsAvgBig').textContent = Number(t.ratings.average).toFixed(1);
+  document.getElementById('reviewsAvgStars').innerHTML = starsMarkup(t.ratings.average, 16);
+  document.getElementById('reviewsCountBig').textContent = `${t.ratings.totalReviews} reviews`;
+  const shown = t.recentReviews.length || 1;
+  document.getElementById('distributionBars').innerHTML = [5, 4, 3, 2, 1].map((star) => {
+    const count = t.ratings.distribution[star] || 0;
+    const pct = Math.round((count / shown) * 100);
+    return `
+      <div class="flex items-center gap-2 text-xs">
+        <span class="w-3 text-ink/60">${star}</span>
+        <div class="flex-1 h-2 bg-rule/60 rounded-full overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width:${pct}%"></div></div>
+        <span class="w-8 text-right text-ink/50">${count}</span>
+      </div>`;
+  }).join('');
+
+  document.getElementById('reviewList').innerHTML = t.recentReviews.length
+    ? t.recentReviews.map((r) => `
+    <li class="border-b border-rule pb-5">
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-full bg-ink/10 flex items-center justify-center text-xs font-medium text-ink">${esc((r.studentName || '?').charAt(0))}</div>
+        <div>
+          <div class="text-sm font-medium text-ink">${esc(r.studentName)}</div>
+          <div class="text-xs text-ink/50">${r.createdAt ? new Date(r.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}</div>
+        </div>
+        <div class="ml-auto flex">${starsMarkup(r.rating, 13)}</div>
+      </div>
+      <p class="text-sm text-ink/80 mt-2 leading-relaxed">${esc(r.comment)}</p>
+    </li>`).join('')
+    : '<li class="text-sm text-ink/50">No reviews yet.</li>';
+}
+
+function renderSidebar(t) {
+  document.getElementById('subjectSelect').innerHTML = t.subjects.map((s) => `<option value="${esc(s.subjectName)}">${esc(s.subjectName)} — ৳${s.monthlyFee}/month</option>`).join('');
+  const slots = [];
+  t.availability.forEach((a) => a.slots.forEach((s) => slots.push({ day: a.day, ...s })));
+  document.getElementById('slotSelect').innerHTML = slots.length
+    ? slots.map((s) => `<option value="${s.day}|${s.start}|${s.end}">${s.day} ${s.start}–${s.end}</option>`).join('')
+    : '<option value="" disabled selected>No slots listed</option>';
+}
+
+function renderAll(t) {
+  currentTutor = t;
+  renderHeader(t); renderOverview(t); renderEducation(t);
+  renderSubjects(t); renderAvailability(t); renderReviews(t); renderSidebar(t);
+  document.getElementById('hireNowBtn').onclick = () => { location.href = 'payment.html?tutor=' + encodeURIComponent(t.id); };
+}
+
+/* ---------- tabs ---------- */
+document.getElementById('tabNav').addEventListener('click', (e) => {
+  const btn = e.target.closest('.tab-btn');
+  if (!btn) return;
+  document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', 'false'));
+  btn.setAttribute('aria-selected', 'true');
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+  document.querySelector(`[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+});
+
+/* ---------- review modal ---------- */
+let pickedRating = 5;
+function renderStarPicker() {
+  const picker = document.getElementById('starPicker');
+  picker.innerHTML = '';
+  for (let i = 1; i <= 5; i++) {
+    const span = document.createElement('span');
+    span.className = i <= pickedRating ? 'star-fill cursor-pointer' : 'star-empty cursor-pointer';
+    span.textContent = '★';
+    span.addEventListener('click', () => { pickedRating = i; renderStarPicker(); });
+    picker.appendChild(span);
+  }
+}
+function closeModal() {
+  const m = document.getElementById('reviewModal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+document.getElementById('openReviewModal').addEventListener('click', () => {
+  if (!API.token.get()) { notify('Please log in as a student to write a review.', true); return setTimeout(() => (location.href = 'login.html'), 1200); }
+  renderStarPicker();
+  const m = document.getElementById('reviewModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+});
+document.getElementById('cancelReview').addEventListener('click', closeModal);
+document.getElementById('submitReview').addEventListener('click', async () => {
+  const text = document.getElementById('reviewerComment').value.trim();
+  if (!API.online) { closeModal(); return notify('Demo mode: start the backend to save reviews.', true); }
+  const btn = document.getElementById('submitReview');
+  btn.disabled = true;
+  try {
+    await API.reviews.create({ tutor: currentTutor.id, teaching: pickedRating, communication: pickedRating, punctuality: pickedRating, text });
+    document.getElementById('reviewerComment').value = '';
+    closeModal();
+    await load();
+    notify('Thanks! Your review has been posted.');
+  } catch (err) {
+    notify(err.message, true);   // e.g. "You can review a tutor only after a tuition with them"
+  } finally { btn.disabled = false; }
+});
+
+/* ---------- trial class ---------- */
+function nextDateFor(day) {
+  const idx = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 }[day];
+  const d = new Date(); d.setHours(0, 0, 0, 0);
+  do { d.setDate(d.getDate() + 1); } while (d.getDay() !== idx);
+  return d;
+}
+document.getElementById('bookTrialBtn').addEventListener('click', async () => {
+  const slotVal = document.getElementById('slotSelect').value;
+  const subject = document.getElementById('subjectSelect').value;
+  if (!currentTutor || !slotVal) return notify('This tutor has no open slot to book right now.', true);
+  const [day, from, to] = slotVal.split('|');
+  const date = nextDateFor(day);
+
+  if (!API.online) return notify(`Demo mode: trial for ${subject} on ${day} would be requested here.`);
+  if (!API.token.get()) { notify('Please log in as a student to book a trial class.', true); return setTimeout(() => (location.href = 'login.html'), 1200); }
+
+  const btn = document.getElementById('bookTrialBtn');
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const me = (await API.auth.me()).user;
+    if (me.role !== 'student') throw new Error('Only student accounts can book a trial class.');
+    try {
+      await API.requests.create({
+        tutor: currentTutor.id, subject,
+        grade: me.grade || currentTutor.grades[0],
+        location: me.location || currentTutor.location,
+        budget: currentTutor.fee, mode: 'Any',
+        days: [day], preferredTime: { from, to },
+        note: 'Trial class request', trialClass: { date: date.toISOString() },
+      });
+    } catch (err) {
+      // already has an open request with this tutor -> just attach the trial class to it
+      if (!/already have an open request/i.test(err.message)) throw err;
+      const mine = (await API.requests.mine()).requests || [];
+      const open = mine.find((r) => r.tutor && String(r.tutor._id || r.tutor.id) === String(currentTutor.id) && ['pending', 'accepted', 'active'].includes(r.status));
+      if (!open) throw err;
+      await API.requests.trial(open._id, date.toISOString());
+    }
+    notify(`Trial class requested for ${subject} on ${date.toDateString()}. The tutor will confirm shortly.`);
+  } catch (err) {
+    notify(err.message || 'Could not send the trial request right now.', true);
+  } finally { btn.disabled = false; btn.textContent = label; }
+});
+
+/* ---------- premium extras ---------- */
+document.getElementById('shareBtn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.href); notify('Profile link copied!'); } catch (e) { notify(location.href); }
+});
+document.getElementById('favBtn').addEventListener('click', async () => {
+  if (!currentTutor) return;
+  if (!API.online || !API.token.get()) { notify('Log in as a student to save tutors.', true); return setTimeout(() => (location.href = 'login.html'), 1200); }
+  try {
+    const r = await API.tutors.favorite(currentTutor.id);
+    document.getElementById('favBtn').textContent = r.favorited ? '♥ Saved' : '♡ Save';
+    notify(r.favorited ? 'Added to favorites' : 'Removed from favorites');
+  } catch (err) { notify(err.message, true); }
+});
+/* ---------- report this tutor ---------- */
+function closeReport() {
+  const m = document.getElementById('reportModal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+document.getElementById('reportBtn').addEventListener('click', () => {
+  if (!API.online || !API.token.get()) { notify('Please log in to report a user.', true); return setTimeout(() => (location.href = 'login.html'), 1200); }
+  if (!currentTutor || !currentTutor.userId) return notify('Cannot report this profile.', true);
+  const m = document.getElementById('reportModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+});
+document.getElementById('cancelReport').addEventListener('click', closeReport);
+document.getElementById('submitReport').addEventListener('click', async () => {
+  const btn = document.getElementById('submitReport');
+  btn.disabled = true;
+  try {
+    await API.reports.create({
+      against: currentTutor.userId,
+      reason: document.getElementById('reportReason').value,
+      details: document.getElementById('reportDetails').value.trim()
+    });
+    document.getElementById('reportDetails').value = '';
+    closeReport();
+    notify('Report submitted. Our team will review it.');
+  } catch (err) {
+    notify(err.message, true);   // e.g. "You cannot report yourself"
+  } finally { btn.disabled = false; }
+});
+async function loadSimilar(t) {
+  if (!API.online) return;
+  try {
+    const r = await API.tutors.list({ subject: t.subjects[0].subjectName, sort: 'rating', limit: 5 });
+    const list = (r.tutors || []).filter((x) => String(x.id) !== String(t.id)).slice(0, 4);
+    document.getElementById('similar').innerHTML = list.map((x) => `
+      <a href="tutor-profile.html?id=${x.id}" class="bg-white border border-rule rounded-xl p-4 text-center hover:border-brand hover:shadow-md transition">
+        <img src="${esc(x.photo || avatarUri(x.name))}" onerror="this.onerror=null;this.src='${avatarUri(x.name)}'" class="w-16 h-16 rounded-full object-cover mx-auto" alt="">
+        <div class="font-medium text-sm mt-2 truncate">${esc(x.name)}</div>
+        <div class="text-xs text-ink/50 truncate">${esc(x.subject)} · ${esc(x.location)}</div>
+        <div class="text-xs mt-1">★ ${Number(x.rating).toFixed(1)} · <b class="text-branddeep">৳${x.fee}</b>/mo</div>
+      </a>`).join('') || '<p class="text-sm text-ink/50 col-span-full">No similar tutors found.</p>';
+  } catch (e) { /* ignore */ }
+}
+function highlightBook() {
+  if (location.hash !== '#book') return;
+  const b = document.getElementById('book');
+  b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  b.classList.add('ring-4', 'ring-blue-300', 'rounded-xl');
+  setTimeout(() => b.classList.remove('ring-4', 'ring-blue-300'), 2500);
+}
+
+/* ---------- load ---------- */
+async function load() {
+  const online = await API.ping();
+  if (online && TUTOR_ID) {
+    try {
+      const r = await API.tutors.get(TUTOR_ID);
+      renderAll(adapt(r.tutor, r.reviews));
+      loadSimilar(currentTutor); highlightBook();
+      return;
+    } catch (err) { console.warn('Tutor load failed:', err.message); }
+  }
+  // demo fallback (backend not running / bad id)
+  const demo = TC.tutors.find((x) => String(x.id) === String(TUTOR_ID)) || TC.tutors[0];
+  renderAll(adapt(demo, []));
+  if (!online) notify('Demo mode — backend not running.');
+}
+load();
+</script>
+
+</body>
+</html>

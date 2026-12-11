@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Find a Tutor – TutorConnect</title>
+</head>
+<body data-page="tutors">
+  <header class="tbar">
+    <a class="logo" href="index.html"><i data-icon="graduation"></i><span>TutorConnect</span></a>
+    <div class="pick"><label for="fSubject">Subject</label><select class="select" id="fSubject"></select></div>
+    <div class="pick"><label for="fLocation">Location</label><select class="select" id="fLocation"></select></div>
+    <button class="btn btn-primary btn-sm" id="filterBtn" type="button"><i data-icon="filter" class="ic-sm"></i>Filter</button>
+    <span class="spacer"></span>
+    <div class="right" data-dd-wrap>
+      <a class="icon-btn" href="student-dashboard.html" aria-label="Dashboard"><i data-icon="grid"></i></a>
+      <a href="student-dashboard.html" aria-label="Your account"><span class="av" data-avatar="Tanvir Rahman" data-g="m" style="--s:34px"></span></a>
+    </div>
+  </header>
+
+  <div class="list-wrap">
+    <aside class="card filters" id="filters" aria-label="Filters">
+      <h3>Filters</h3>
+      <form id="filterForm">
+        <div class="field"><label for="fGrade">Class/Grade</label><select class="select" id="fGrade"></select></div>
+        <div class="field"><label for="fBudget">Budget Range</label>
+          <select class="select" id="fBudget"><option value="">৳0 - ৳10,000</option><option value="3000">৳0 - ৳3,000</option><option value="5000">৳0 - ৳5,000</option><option value="7000">৳0 - ৳7,000</option></select>
+        </div>
+        <label class="check"><input type="checkbox" id="fOnline"> Online Tutor</label>
+        <label class="check"><input type="checkbox" id="fOffline"> Offline Tutor</label>
+        <div class="field"><label for="fGender">Gender Preference</label>
+          <select class="select" id="fGender"><option value="">Any</option><option>Female</option><option>Male</option></select>
+        </div>
+        <div class="field"><label for="fCategory">Category</label>
+          <select class="select" id="fCategory"><option value="">All categories</option></select></div>
+        <div class="field"><label for="fBadge">Teacher type</label>
+          <select class="select" id="fBadge"><option value="">Any</option><option value="genius">★ Genius</option><option value="verified">✔ Verified</option><option value="new">✦ New teacher</option></select></div>
+        <div class="field"><label for="fExp">Experience</label>
+          <select class="select" id="fExp"><option value="">Any</option><option value="1">1+ years</option><option value="2">2+ years</option><option value="3">3+ years</option><option value="5">5+ years</option></select>
+        </div>
+        <button class="btn btn-outline btn-sm clear" type="button" data-clear>Clear filters</button>
+      </form>
+    </aside>
+
+    <section aria-label="Tutors">
+      <div class="results-head">
+        <b id="count" aria-live="polite">Found 12 tutors</b>
+        <label class="sort">Sort by:
+          <select class="select" id="fSort"><option value="match">Best Match</option><option value="rating">Top Rated</option><option value="low">Fee: Low to High</option><option value="high">Fee: High to Low</option></select>
+        </label>
+      </div>
+      <div class="grp-chips" id="groupChips" role="group" aria-label="Quick groups">
+        <button type="button" data-g="" data-m="">All</button>
+        <button type="button" data-g="Male" data-m="online">👨 Male · Online</button>
+        <button type="button" data-g="Male" data-m="offline">👨 Male · Offline</button>
+        <button type="button" data-g="Female" data-m="online">👩 Female · Online</button>
+        <button type="button" data-g="Female" data-m="offline">👩 Female · Offline</button>
+      </div>
+      <div class="lcards" id="results"></div>
+      <div style="text-align:center;margin:18px 0"><button class="btn btn-outline" id="moreBtn" type="button" hidden>Show more tutors</button></div>
+    </section>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

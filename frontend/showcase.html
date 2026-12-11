@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Design System &amp; Mobile View – TutorConnect</title>
+</head>
+<body data-page="showcase" style="background:var(--page)">
+  <div class="show-wrap">
+    <a class="logo" href="index.html"><i data-icon="graduation"></i><span>TutorConnect</span></a>
+    <h1 style="margin-top:18px">Design system, features and mobile view</h1>
+    <p class="muted">Reference page for the presentation. Every screen is responsive.</p>
+
+    <div class="show-grid">
+      <section class="card show-card">
+        <h2>Key Features Summary</h2>
+        <ul class="feat-list">
+          <li><i data-icon="zap"></i>Smart Tutor Matching</li>
+          <li><i data-icon="shieldcheck"></i>Tutor Verification</li>
+          <li><i data-icon="pin"></i>Location &amp; Budget Filter</li>
+          <li><i data-icon="calendar"></i>Availability Matching</li>
+          <li><i data-icon="message"></i>Chat &amp; Communication</li>
+          <li><i data-icon="star"></i>Rating &amp; Review</li>
+          <li><i data-icon="video"></i>Trial Class Booking</li>
+          <li><i data-icon="card"></i>Payment &amp; Commission</li>
+          <li><i data-icon="grid"></i>Admin Dashboard</li>
+          <li><i data-icon="phone"></i>Mobile Responsive Design</li>
+        </ul>
+      </section>
+      <section class="card show-card">
+        <h2>Design System</h2>
+        <h3 style="font-size:13px;margin-bottom:10px">Colors</h3>
+        <div class="swatches">
+          <div class="swatch"><i style="background:#2563EB"></i>#2563EB<small>Primary</small></div>
+          <div class="swatch"><i style="background:#10B981"></i>#10B981<small>Success</small></div>
+          <div class="swatch"><i style="background:#F59E0B"></i>#F59E0B<small>Warning</small></div>
+          <div class="swatch"><i style="background:#EF4444"></i>#EF4444<small>Error</small></div>
+        </div>
+        <h3 style="font-size:13px;margin-bottom:6px">Typography – Poppins</h3>
+        <table class="type-table">
+          <tr><td>H1</td><td style="font-size:28px;font-weight:700">28px</td><td>Bold</td></tr>
+          <tr><td>H2</td><td style="font-size:22px;font-weight:600">22px</td><td>Semibold</td></tr>
+          <tr><td>H3</td><td style="font-size:18px;font-weight:600">18px</td><td>Semibold</td></tr>
+          <tr><td>Body</td><td>14px</td><td>Regular</td></tr>
+          <tr><td>Caption</td><td style="font-size:12px">12px</td><td>Regular</td></tr>
+        </table>
+        <h3 style="font-size:13px;margin-bottom:10px">Icons</h3>
+        <div class="icon-row"><i data-icon="home"></i><i data-icon="search"></i><i data-icon="user"></i><i data-icon="message"></i><i data-icon="calendar"></i><i data-icon="bell"></i><i data-icon="shieldcheck"></i><i data-icon="wallet"></i><i data-icon="settings"></i></div>
+      </section>
+    </div>
+
+    <section class="card show-card">
+      <h2>Mobile Responsive View</h2>
+      <div class="phones">
+        <div class="phone"><div class="phone-inner"><iframe src="index.html" title="Home on mobile" loading="lazy"></iframe></div></div>
+        <div class="phone"><div class="phone-inner"><iframe src="tutors.html" title="Tutor list on mobile" loading="lazy"></iframe></div></div>
+        <div class="phone"><div class="phone-inner"><iframe src="student-dashboard.html" title="Dashboard on mobile" loading="lazy"></iframe></div></div>
+      </div>
+    </section>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

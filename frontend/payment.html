@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Payment – TutorConnect</title>
+</head>
+<body data-page="payment">
+  <div class="app">
+    <aside class="sidebar" data-nav="student" data-active="find"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="student"></header>
+      <main class="content">
+        <section class="card pay-card">
+          <h1>Payment Details</h1>
+          <p class="muted" id="payFor" style="margin:-10px 0 16px;font-size:13px"></p>
+          <h2>Payment Summary</h2>
+          <div class="sum-box">
+            <div class="sum-row"><span>Tuition Fee</span><span id="payFee">৳ 5,000</span></div>
+            <div class="sum-row"><span>Platform Commission (5%)</span><span id="payComm">৳ 250</span></div>
+            <div class="sum-row total"><span>Total Amount</span><span id="payTotal">৳ 5,250</span></div>
+          </div>
+          <h2>Payment Method</h2>
+          <div class="pay-opts">
+            <label class="pay-opt"><input type="radio" name="method" value="bKash" checked><span class="brand" style="background:#E2136E">b</span>bKash</label>
+            <label class="pay-opt"><input type="radio" name="method" value="Nagad"><span class="brand" style="background:#F6921E">N</span>Nagad</label>
+            <label class="pay-opt"><input type="radio" name="method" value="Rocket"><span class="brand" style="background:#8C3494">R</span>Rocket</label>
+            <label class="pay-opt"><input type="radio" name="method" value="Card"><span class="brand" style="background:#4B5563"><i data-icon="card" class="ic-sm"></i></span>Card</label>
+          </div>
+          <h2 id="acctTitle">Account Details</h2>
+          <div class="pay-fields" id="walletFields">
+            <label class="fld">Mobile number
+              <input class="input" id="acctNumber" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="01XXXXXXXXX">
+              <small class="err" data-err="acctNumber"></small>
+            </label>
+          </div>
+          <div class="pay-fields" id="cardFields" hidden>
+            <label class="fld">Card number
+              <input class="input" id="cardNumber" inputmode="numeric" maxlength="23" autocomplete="off" placeholder="1234 5678 9012 3456">
+              <small class="err" data-err="cardNumber"></small>
+            </label>
+            <label class="fld">Name on card
+              <input class="input" id="cardName" autocomplete="off" placeholder="As printed on the card">
+              <small class="err" data-err="cardName"></small>
+            </label>
+            <div class="fld-row">
+              <label class="fld">Expiry
+                <input class="input" id="cardExp" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY">
+                <small class="err" data-err="cardExp"></small>
+              </label>
+              <label class="fld">CVC
+                <input class="input" id="cardCvc" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="123">
+                <small class="err" data-err="cardCvc"></small>
+              </label>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block btn-lg" id="payBtn" type="button">Pay Now</button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

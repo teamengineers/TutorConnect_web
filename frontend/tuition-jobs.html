@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tuition Jobs | TutorConnect</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: '#2563EB', branddeep: '#1D4ED8', mint: '#EFF6FF',
+          ink: '#0F2A5C', rule: '#D6E4FB',
+        },
+        fontFamily: {
+          heading: ['Poppins', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .f-select { border: 2px solid #2563EB; border-radius: 8px; padding: 12px; width: 100%; background: #fff; font-weight: 600; font-size: 14px; }
+  .f-label { color: #1D4ED8; font-weight: 600; font-size: 14px; margin-bottom: 6px; display: block; }
+  .view-btn.active { background: #2563EB; color: #fff; }
+  .skeleton { background: linear-gradient(90deg, #EFF6FF 25%, #F8FBFF 37%, #EFF6FF 63%); background-size: 400% 100%; animation: shimmer 1.4s infinite; }
+  @keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+</style>
+</head>
+<body class="font-sans text-ink antialiased bg-white">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rule">
+  <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg text-branddeep">
+      <span class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center text-sm">TC</span>
+      TutorConnect
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+      <a href="index.html" class="hover:text-branddeep">Home</a>
+      <a href="tutors.html" class="hover:text-branddeep">Find Tutors</a>
+      <a href="categories.html" class="hover:text-branddeep">Categories</a>
+      <a href="tuition-jobs.html" class="text-branddeep font-semibold">Tuition Jobs</a>
+      <a href="request-tutor.html" class="hover:text-branddeep">Request Tutor</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href="login.html" class="text-sm font-semibold text-branddeep hover:underline">Login</a>
+      <a href="register.html" class="bg-brand hover:bg-branddeep text-white text-sm font-semibold rounded-full px-5 py-2.5 transition-colors">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+<div class="max-w-7xl mx-auto px-5 py-10">
+  <h1 class="font-heading font-extrabold text-4xl">Tuition Jobs</h1>
+  <p class="text-ink/60 mt-1">Find the perfect tutoring opportunity</p>
+
+  <div class="grid lg:grid-cols-[320px_1fr] gap-8 mt-8">
+
+    <!-- ===== Filters ===== -->
+    <aside class="border border-rule rounded-xl p-6 h-fit">
+      <div class="flex items-center gap-2 font-heading font-bold text-xl">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 5h18l-7 8v6l-4-2v-4L3 5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        Filters
+      </div>
+
+      <div class="mt-6 space-y-5">
+        <div>
+          <label class="f-label">Search By Date</label>
+          <select id="fDate" class="f-select">
+            <option value="">NO filter by date</option>
+            <option value="true">New listings (last 7 days)</option>
+          </select>
+        </div>
+        <div>
+          <label class="f-label">Class Level</label>
+          <select id="fClass" class="f-select"><option value="">All Classes</option></select>
+        </div>
+        <div>
+          <label class="f-label">Medium</label>
+          <select id="fMedium" class="f-select"><option value="">All Mediums</option></select>
+        </div>
+        <div>
+          <label class="f-label">District</label>
+          <select id="fDistrict" class="f-select"><option value="">All Districts</option></select>
+        </div>
+        <div>
+          <label class="f-label">Thana</label>
+          <select id="fThana" class="f-select"><option value="">All Thanas</option></select>
+        </div>
+        <div>
+          <label class="f-label">Area</label>
+          <select id="fArea" class="f-select"><option value="">All Areas</option></select>
+        </div>
+        <div>
+          <label class="f-label">Tutoring Type</label>
+          <select id="fType" class="f-select">
+            <option value="">All Types</option>
+            <option value="Home Tutoring">Home Tutoring</option>
+            <option value="Online">Online</option>
+          </select>
+        </div>
+
+        <label class="flex items-center gap-3 font-semibold text-branddeep cursor-pointer">
+          <input id="fUrgent" type="checkbox" class="w-5 h-5 accent-brand" /> ⚠️ Urgent Positions
+        </label>
+        <label class="flex items-center gap-3 font-semibold text-branddeep cursor-pointer">
+          <input id="fRemote" type="checkbox" class="w-5 h-5 accent-brand" /> 📶 Remote Available
+        </label>
+        <label class="flex items-center gap-3 font-semibold text-branddeep cursor-pointer">
+          <input id="fNew" type="checkbox" class="w-5 h-5 accent-brand" /> ✨ New Listings
+        </label>
+
+        <button id="resetBtn" class="w-full border-2 border-brand text-ink font-semibold rounded-lg py-3 hover:bg-mint transition-colors">Reset Filters</button>
+      </div>
+    </aside>
+
+    <!-- ===== Results ===== -->
+    <section>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <div class="text-lg"><span id="showingText">Loading...</span> <span id="fromTotal" class="text-sm text-ink/50"></span></div>
+          <div id="chips" class="flex flex-wrap items-center gap-2 mt-3"></div>
+        </div>
+        <div class="flex gap-2">
+          <button id="gridBtn" class="view-btn active border border-brand rounded-lg px-5 py-2.5 font-semibold text-branddeep">▦ Grid</button>
+          <button id="listBtn" class="view-btn border border-brand rounded-lg px-5 py-2.5 font-semibold text-branddeep">☰ List</button>
+          <button id="refreshBtn" class="border border-brand rounded-lg px-5 py-2.5 font-semibold text-branddeep">⟳ Refresh</button>
+        </div>
+      </div>
+
+      <div class="relative mt-5">
+        <input id="jobSearch" type="search" placeholder="Search by job id (1500, 1501) or subject / area / thana..."
+          class="w-full border-2 border-brand rounded-lg pl-4 pr-3 py-4 font-semibold text-sm focus:outline-none" />
+      </div>
+
+      <div id="jobGrid" class="grid md:grid-cols-2 gap-6 mt-6"></div>
+      <div id="emptyState" class="hidden text-center py-16 text-ink/50">No tuition requests match these filters.</div>
+      <div id="pagination" class="flex flex-wrap justify-center gap-2 mt-8"></div>
+    </section>
+  </div>
+</div>
+
+<!-- Details modal -->
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+  <div class="bg-white rounded-xl max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+    <div class="flex justify-between items-start">
+      <h2 id="mTitle" class="font-heading font-bold text-xl"></h2>
+      <button id="mClose" class="text-2xl leading-none text-ink/50 hover:text-ink">×</button>
+    </div>
+    <div id="mBody" class="mt-4 space-y-2 text-sm"></div>
+    <a href="tutors.html" class="block text-center mt-6 bg-brand hover:bg-branddeep text-white font-semibold rounded-lg py-3 transition-colors">Find a tutor for this</a>
+  </div>
+</div>
+
+<script>
+const CLASS_LEVELS = ['Class 1','Class 2','Class 3','Class 4','Class 5','Class 6','Class 7','Class 8','Class 9','Class 10','SSC','HSC','O-Level','A-Level','Admission'];
+const CATEGORIES = [
+  'Bangla Version','English Version','English Medium (Cambridge Curriculum)','English Medium (Edexcel Curriculum)',
+  'Madrasa Curriculum','Religious Studies','Arts','IELTS Preparation','Professional Growth & skill Development',
+];
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+let state = { category: params.get('category') || '', page: 1, view: 'grid' };
+
+function fillSelect(el, items) {
+  items.forEach((v) => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); });
+}
+fillSelect($('fClass'), CLASS_LEVELS);
+fillSelect($('fMedium'), CATEGORIES);
+$('fMedium').value = state.category;
+
+async function loadFilterOptions() {
+  try {
+    const res = await fetch('/api/tuition-jobs/meta/filters');
+    const { data } = await res.json();
+    fillSelect($('fDistrict'), data.districts);
+    fillSelect($('fThana'), data.thanas);
+    fillSelect($('fArea'), data.areas);
+  } catch (e) { console.error('filter options failed', e); }
+}
+
+function buildQuery() {
+  const q = new URLSearchParams({ page: String(state.page), limit: '6' });
+  const add = (k, v) => { if (v) q.set(k, v); };
+  add('category', $('fMedium').value);
+  add('classLevel', $('fClass').value);
+  add('district', $('fDistrict').value);
+  add('thana', $('fThana').value);
+  add('area', $('fArea').value);
+  add('tutoringType', $('fType').value);
+  if ($('fUrgent').checked) q.set('urgent', 'true');
+  if ($('fRemote').checked) q.set('remote', 'true');
+  if ($('fNew').checked || $('fDate').value) q.set('newListings', 'true');
+  // digits/commas/spaces only -> job id(s); anything else -> free-text search
+  const term = $('jobSearch').value.trim();
+  if (/^[\d\s,]+$/.test(term)) add('jobId', term);
+  else add('q', term);
+  return q;
+}
+
+function money(n) { return '৳' + Number(n).toLocaleString('en-US'); }
+function fmtDate(d) { return new Date(d).toLocaleDateString('en-US'); }
+
+function jobCard(j) {
+  const salary = `${money(j.salaryMin)} - ${money(j.salaryMax)}${j.negotiable ? ' (Negotiable)' : ''}`;
+  const subjects = (j.subjects && j.subjects.length ? j.subjects : ['All']).join(', ');
+  return `
+    <div class="border border-rule rounded-xl p-6 flex flex-col">
+      <div class="flex justify-between items-start gap-3">
+        <h3 class="font-heading font-bold text-2xl">Tuition Request #${j.jobId}</h3>
+        <span class="text-xs border border-ink rounded-full px-3 py-1 whitespace-nowrap">${j.tutoringType}</span>
+      </div>
+      <div class="mt-2 flex gap-2 flex-wrap">
+        <span class="text-sm bg-mint rounded-full px-3 py-1">🎓 ${j.classLevel}</span>
+        ${j.urgent ? '<span class="text-xs bg-red-50 text-red-600 rounded-full px-3 py-1 font-semibold">⚠️ Urgent</span>' : ''}
+      </div>
+      <div class="mt-5 space-y-2.5 text-[15px]">
+        <div class="font-semibold">📖 ${subjects}</div>
+        <div class="font-semibold text-brand">📍 ${j.district}, ${j.thana} • ${j.landmark || j.area || ''}</div>
+        <div class="font-semibold">👥 ${j.studentCount} student(s) • ${j.studentGender}</div>
+        <div class="font-semibold text-brand">🙋 Preferred: ${j.preferredTeacherGender}</div>
+        <div class="font-semibold text-brand">💲 ${salary}</div>
+        <div class="font-semibold text-brand">🕒 ${j.daysPerWeek} days/week • ${j.preferredTime || ''}</div>
+        <div class="font-semibold">📅 Posted: ${fmtDate(j.postedAt)}</div>
+      </div>
+      <div class="mt-3 text-sm font-semibold">Categories:</div>
+      <div class="mt-1"><span class="text-sm bg-mint rounded-full px-3 py-1">${j.category}</span></div>
+      <div class="mt-auto pt-6">
+        <div class="flex justify-between items-center text-sm font-semibold mb-3">
+          <span>Posted: ${fmtDate(j.postedAt)}</span>
+          <span class="${j.status === 'Active' ? 'bg-brand' : 'bg-gray-400'} text-white rounded-full px-3 py-0.5 text-xs">${j.status}</span>
+        </div>
+        <button data-id="${j.jobId}" class="detailsBtn w-full bg-brand hover:bg-branddeep text-white font-semibold rounded-lg py-3 transition-colors">View Details</button>
+      </div>
+    </div>`;
+}
+
+function renderChips() {
+  const chips = [];
+  const med = $('fMedium').value;
+  if (med) chips.push(`<span class="bg-mint rounded-full px-4 py-2 text-sm font-semibold">Category: ${med} <button data-clear="fMedium" class="ml-1">×</button></span>`);
+  if (chips.length) chips.push('<button id="clearAll" class="border border-brand text-branddeep rounded-lg px-3 py-1.5 text-sm font-semibold">Clear All</button>');
+  $('chips').innerHTML = chips.join('');
+  const ca = $('clearAll'); if (ca) ca.onclick = resetAll;
+  document.querySelectorAll('[data-clear]').forEach((b) => b.onclick = () => { $(b.dataset.clear).value = ''; state.page = 1; load(); });
+}
+
+function renderPagination(p) {
+  if (p.pages <= 1) { $('pagination').innerHTML = ''; return; }
+  const btn = (label, page, active = false, disabled = false) =>
+    `<button ${disabled ? 'disabled' : ''} data-page="${page}" class="pgBtn w-10 h-10 rounded border ${active ? 'bg-brand text-white border-brand' : 'border-rule text-blue-600'} ${disabled ? 'opacity-40' : ''}">${label}</button>`;
+  const pages = new Set([1, 2, 3, 4, 5, p.pages, p.page - 1, p.page, p.page + 1].filter((n) => n >= 1 && n <= p.pages));
+  const sorted = [...pages].sort((a, b) => a - b);
+  let html = btn('‹', p.page - 1, false, p.page === 1);
+  let prev = 0;
+  sorted.forEach((n) => { if (n - prev > 1) html += '<span class="px-1 self-center">…</span>'; html += btn(n, n, n === p.page); prev = n; });
+  html += btn('›', p.page + 1, false, p.page === p.pages);
+  $('pagination').innerHTML = html;
+  document.querySelectorAll('.pgBtn').forEach((b) => b.onclick = () => { state.page = Number(b.dataset.page); load(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+}
+
+function applyView() {
+  $('jobGrid').className = state.view === 'grid' ? 'grid md:grid-cols-2 gap-6 mt-6' : 'grid grid-cols-1 gap-6 mt-6';
+  $('gridBtn').classList.toggle('active', state.view === 'grid');
+  $('listBtn').classList.toggle('active', state.view === 'list');
+}
+
+async function load() {
+  $('jobGrid').innerHTML = Array.from({ length: 4 }).map(() => '<div class="h-72 rounded-xl skeleton"></div>').join('');
+  renderChips();
+  try {
+    const res = await fetch('/api/tuition-jobs?' + buildQuery().toString());
+    const json = await res.json();
+    const { pagination: p, data, grandTotal } = json;
+    const from = p.total === 0 ? 0 : (p.page - 1) * p.limit + 1;
+    const to = Math.min(p.page * p.limit, p.total);
+    $('showingText').textContent = `Showing ${from}-${to} of ${p.total} jobs`;
+    $('fromTotal').textContent = `(from ${grandTotal} total)`;
+    $('emptyState').classList.toggle('hidden', data.length > 0);
+    $('jobGrid').innerHTML = data.map(jobCard).join('');
+    document.querySelectorAll('.detailsBtn').forEach((b) => b.onclick = () => openDetails(b.dataset.id));
+    renderPagination(p);
+  } catch (err) {
+    console.error(err);
+    $('jobGrid').innerHTML = '<p class="col-span-full text-center text-red-500 text-sm">Could not reach the backend. Run npm start and npm run seed:jobs.</p>';
+  }
+}
+
+async function openDetails(id) {
+  const res = await fetch('/api/tuition-jobs/' + id);
+  const { data: j } = await res.json();
+  $('mTitle').textContent = `Tuition Request #${j.jobId}`;
+  $('mBody').innerHTML = [
+    ['Category', j.category], ['Class', j.classLevel], ['Subjects', (j.subjects || []).join(', ') || 'All'],
+    ['Type', j.tutoringType], ['Location', `${j.district}, ${j.thana}, ${j.area || ''}`], ['Landmark', j.landmark || '—'],
+    ['Students', `${j.studentCount} (${j.studentGender})`], ['Preferred teacher', j.preferredTeacherGender],
+    ['Salary', `${money(j.salaryMin)} - ${money(j.salaryMax)}${j.negotiable ? ' (Negotiable)' : ''}`],
+    ['Schedule', `${j.daysPerWeek} days/week at ${j.preferredTime}`], ['Posted', fmtDate(j.postedAt)], ['Status', j.status],
+  ].map(([k, v]) => `<div class="flex gap-2"><span class="font-semibold w-36 shrink-0">${k}:</span><span>${v}</span></div>`).join('');
+  $('modal').classList.remove('hidden');
+}
+$('mClose').onclick = () => $('modal').classList.add('hidden');
+$('modal').onclick = (e) => { if (e.target === $('modal')) $('modal').classList.add('hidden'); };
+
+function resetAll() {
+  ['fDate','fClass','fMedium','fDistrict','fThana','fArea','fType'].forEach((id) => $(id).value = '');
+  ['fUrgent','fRemote','fNew'].forEach((id) => $(id).checked = false);
+  $('jobSearch').value = '';
+  state.page = 1;
+  load();
+}
+
+['fDate','fClass','fMedium','fDistrict','fThana','fArea','fType','fUrgent','fRemote','fNew'].forEach((id) =>
+  $(id).addEventListener('change', () => { state.page = 1; load(); }));
+let t; $('jobSearch').addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { state.page = 1; load(); }, 350); });
+$('resetBtn').onclick = resetAll;
+$('refreshBtn').onclick = load;
+$('gridBtn').onclick = () => { state.view = 'grid'; applyView(); };
+$('listBtn').onclick = () => { state.view = 'list'; applyView(); };
+
+loadFilterOptions();
+load();
+</script>
+</body>
+</html>

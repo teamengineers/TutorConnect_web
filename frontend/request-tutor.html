@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Request a Tutor – TutorConnect</title>
+</head>
+<body data-page="request">
+  <div class="app">
+    <aside class="sidebar" data-nav="student" data-active="find"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="student"></header>
+      <main class="content">
+        <section class="card form-card">
+          <h1>Request a Tutor</h1>
+          <p class="sub">You can request a tutor for your specific needs. The tutor will review and get back to you soon.</p>
+          <div class="tutor-strip" id="tutorStrip" hidden></div>
+          <form id="requestForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="rSubject">Subject</label><select class="select" id="rSubject"></select><span class="err"></span></div>
+              <div class="field"><label for="rGrade">Class/Grade</label>
+                <select class="select" id="rGrade"><option value="">Select class</option><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option selected>Class 10</option><option>Class 11</option><option>Class 12</option></select><span class="err"></span></div>
+              <div class="field"><label for="rLocation">Location</label><select class="select" id="rLocation"></select><span class="err"></span></div>
+              <div class="field"><label for="rTime">Preferred Time</label>
+                <select class="select" id="rTime"><option>Morning (8 - 11 AM)</option><option>Afternoon (2 - 5 PM)</option><option selected>Evening (7 - 9 PM)</option></select></div>
+              <div class="field"><label for="rBudget">Budget Range</label>
+                <select class="select" id="rBudget"><option value="3000">৳ 1,000 - ৳ 3,000</option><option value="5000" selected>৳ 3,000 - ৳ 5,000</option><option value="7000">৳ 5,000 - ৳ 7,000</option><option value="10000">৳ 7,000 - ৳ 10,000</option></select></div>
+              <div class="field"><label for="rMode">Class type</label>
+                <select class="select" id="rMode"><option>Offline (home visit)</option><option>Online</option><option>Either is fine</option></select></div>
+            </div>
+            <div class="field"><label for="rMsg">Additional Message</label><textarea class="textarea" id="rMsg" placeholder="Write a short message (optional)"></textarea></div>
+            <button class="btn btn-primary btn-block btn-lg" type="submit">Send Request</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

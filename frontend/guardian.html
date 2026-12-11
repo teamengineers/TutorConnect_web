@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This page is opened by parents WITHOUT logging in, through a secret link. Keep it out of search engines. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Guardian Pass – TutorConnect</title>
+  <style>
+    :root { --primary:#2563EB; --ink:#111827; --muted:#6B7280; --border:#E5E7EB; --bg:#F5F7FB; --green:#16A34A; --amber:#D97706; --red:#DC2626; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; }
+    header { background:#fff; border-bottom:1px solid var(--border); padding:14px 16px; text-align:center; }
+    header b { color:var(--primary); font-size:18px; }
+    header small { display:block; color:var(--muted); font-size:12px; }
+    main { max-width:720px; margin:0 auto; padding:16px; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:14px; }
+    h1 { font-size:20px; margin:0 0 2px; } h2 { font-size:15px; margin:0 0 10px; }
+    .muted { color:var(--muted); font-size:13px; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:600; padding:2px 10px; border-radius:999px; background:#EFF6FF; color:var(--primary); }
+    .pill.kept,.pill.done { background:#DCFCE7; color:var(--green); } .pill.broken { background:#FEE2E2; color:var(--red); }
+    .pill.pending { background:#FEF3C7; color:var(--amber); }
+    .bar { height:12px; background:#EFF6FF; border-radius:999px; overflow:hidden; margin:8px 0 4px; }
+    .bar span { display:block; height:100%; background:var(--primary); border-radius:999px; }
+    ul.ch { list-style:none; margin:10px 0 0; padding:0; display:grid; gap:6px; }
+    ul.ch li { display:flex; gap:8px; align-items:center; font-size:13.5px; padding:6px 10px; border:1px solid var(--border); border-radius:8px; }
+    ul.ch li.done { background:#F0FDF4; } ul.ch li.in_progress { background:#EFF6FF; }
+    .note { border-left:3px solid var(--primary); padding:2px 0 2px 12px; margin:0 0 14px; }
+    .note:last-child { margin-bottom:0; }
+    .note dt { font-size:12px; color:var(--muted); } .note dd { margin:0 0 4px; font-size:14px; }
+    .row { display:flex; justify-content:space-between; gap:8px; align-items:center; flex-wrap:wrap; }
+    .err { text-align:center; padding:40px 16px; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:12px 16px 28px; }
+  </style>
+</head>
+<body>
+  <header><b>TutorConnect</b><small>Guardian Pass · read-only · সন্তানের পড়াশোনার অগ্রগতি</small></header>
+  <main id="app"><p class="muted" style="text-align:center">Loading…</p></main>
+  <footer>This is a private link shared by the student. It cannot change anything and may be switched off by the student at any time.</footer>
+
+<script>
+(function () {
+  const app = document.getElementById('app');
+  // all text that came from tutors / students is escaped before it is put into the page
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const day = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const mark = s => (s === 'done' ? '✔' : s === 'in_progress' ? '▶' : '○');
+  const label = s => String(s).replace(/_/g, ' ');
+
+  const token = new URLSearchParams(location.search).get('t') || '';
+
+  function fail(msg) {
+    app.innerHTML = `<div class="card err"><h1>Link not available</h1><p class="muted">${esc(msg)}</p><p class="muted">Please ask the student for a new Guardian Pass link.</p></div>`;
+  }
+
+  function render(d) {
+    const g = d.guardian, p = d.progress;
+    document.title = `${g.student.name} – Guardian Pass`;
+    app.innerHTML = `
+      <div class="card">
+        <div class="row"><div><h1>${esc(g.student.name)}</h1>
+          <div class="muted">${esc(g.subject)}${g.student.grade ? ' · Class ' + esc(g.student.grade) : ''} · Tutor: ${esc(g.tutor.name)}${g.tutor.verified ? ' ✔ Verified' : ''}</div></div>
+          <span class="pill ${g.status === 'completed' ? 'done' : ''}">${esc(label(g.status))}</span></div>
+        ${g.guardianName ? `<p class="muted" style="margin:8px 0 0">Shared with: ${esc(g.guardianName)}</p>` : ''}
+      </div>
+
+      <div class="card"><h2>Syllabus progress</h2>
+        <div class="bar"><span style="width:${Number(p.percent) || 0}%"></span></div>
+        <div class="muted">${p.done} of ${p.total} chapters finished · ${p.percent}%</div>
+        ${p.chapters.length ? `<ul class="ch">${p.chapters.map(c => `<li class="${esc(c.status)}"><span>${mark(c.status)}</span><span>${esc(c.title)}</span></li>`).join('')}</ul>` : '<p class="muted">The tutor has not added the chapter list yet.</p>'}
+      </div>
+
+      ${d.promises.length ? `<div class="card"><h2>Tutor's promises</h2>${d.promises.map(x => `<div class="row" style="margin-bottom:8px"><span style="font-size:14px">${esc(x.text)}</span><span class="pill ${esc(x.status)}">${esc(x.status === 'broken' ? 'not kept' : x.status)}</span></div>`).join('')}</div>` : ''}
+
+      <div class="card"><h2>Class notes</h2>
+        ${d.notes.length ? d.notes.map(n => `<dl class="note"><dt>${esc(day(n.date))}</dt>
+          <dd><b>Taught:</b> ${esc(n.covered)}</dd>
+          ${n.homework ? `<dd><b>Homework:</b> ${esc(n.homework)}</dd>` : ''}
+          ${n.weakness ? `<dd><b>Needs work:</b> ${esc(n.weakness)}</dd>` : ''}</dl>`).join('') : '<p class="muted">No class notes yet. They appear here after each class.</p>'}
+      </div>
+      <p class="muted" style="text-align:center">Link valid until ${esc(day(g.expiresAt))}</p>`;
+  }
+
+  if (!/^[a-f0-9]{48}$/.test(token)) return fail('This link is incomplete.');
+  fetch('/api/guardian/view/' + token, { cache: 'no-store' })
+    .then(r => r.json().then(j => ({ ok: r.ok, j })))
+    .then(({ ok, j }) => ok ? render(j) : fail(j.message || 'This link is invalid or has expired.'))
+    .catch(() => fail('Could not load the page. Please check your internet connection.'));
+})();
+</script>
+</body>
+</html>

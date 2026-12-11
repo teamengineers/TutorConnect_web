@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Login – TutorConnect</title>
+</head>
+<body class="auth" data-page="login">
+  <main class="card auth-card">
+    <a class="logo" href="index.html"><i data-icon="graduation"></i><span>TutorConnect</span></a>
+    <h1>Welcome Back!</h1>
+    <p class="sub">Login to your account to continue</p>
+
+    <div class="seg" role="group" aria-label="Account type">
+      <button type="button" class="active" data-role="student" aria-pressed="true">Student</button>
+      <button type="button" data-role="tutor" aria-pressed="false">Tutor</button>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="identity">Email or Phone</label>
+        <input class="input" id="identity" type="text" autocomplete="username" placeholder="Enter your email or phone">
+        <span class="err"></span>
+      </div>
+      <div class="field">
+        <div class="row-between"><label for="password">Password</label><a class="link" href="#" id="forgot" style="font-size:12px">Forgot password?</a></div>
+        <div class="pw-wrap">
+          <input class="input" id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+          <button class="toggle-pw" type="button" aria-label="Show password"><i data-icon="eye"></i></button>
+        </div>
+        <span class="err"></span>
+      </div>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Login</button>
+    </form>
+
+    <p class="switch">Don't have an account? <a href="register.html">Sign Up</a></p>
+    <p class="hint">Demo: any email and password works. Start the email with <b>admin</b> to open the admin panel.</p>
+  </main>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var f = document.getElementById('forgot');
+  if (f) f.addEventListener('click', function (e) {
+    e.preventDefault();
+    TC.modal({ icon: 'shield', title: 'Reset your password', text: 'Log in with your current password, then open Settings → Change password. If you cannot log in, contact support: support@tutorconnect.com and we will reset it for you.', actions: [{ label: 'OK' }] });
+  });
+});
+</script>
+</body>
+</html>

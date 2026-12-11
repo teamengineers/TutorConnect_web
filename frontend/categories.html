@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Choose Your Category | TutorConnect</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: '#2563EB', branddeep: '#1D4ED8', mint: '#EFF6FF',
+          ink: '#0F2A5C', rule: '#D6E4FB', panel: '#FFFFFF', amber: '#F2A93B',
+        },
+        fontFamily: {
+          heading: ['Poppins', 'system-ui', 'sans-serif'],
+          sans: ['Inter', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body { background: #FFFFFF; }
+  .cat-card { transition: box-shadow .15s ease, transform .15s ease; }
+  .cat-card:hover { box-shadow: 0 6px 18px rgba(29,78,216,0.14); transform: translateY(-2px); }
+  .skeleton { background: linear-gradient(90deg, #EFF6FF 25%, #F8FBFF 37%, #EFF6FF 63%); background-size: 400% 100%; animation: shimmer 1.4s infinite; }
+  @keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+</style>
+</head>
+<body class="font-sans text-ink antialiased">
+
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rule">
+  <div class="max-w-7xl mx-auto px-5 h-[72px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2 font-heading font-bold text-lg text-branddeep">
+      <span class="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center text-sm">TC</span>
+      TutorConnect
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/70">
+      <a href="index.html" class="hover:text-branddeep">Home</a>
+      <a href="tutors.html" class="hover:text-branddeep">Find Tutors</a>
+      <a href="categories.html" class="text-branddeep font-semibold">Categories</a>
+      <a href="tuition-jobs.html" class="hover:text-branddeep">Tuition Jobs</a>
+      <a href="request-tutor.html" class="hover:text-branddeep">Request Tutor</a>
+    </nav><div class="flex items-center gap-3">
+      <a href="login.html" class="text-sm font-semibold text-branddeep hover:underline">Login</a>
+      <a href="register.html" class="bg-brand hover:bg-branddeep text-white text-sm font-semibold rounded-full px-5 py-2.5 transition-colors">Sign Up</a>
+    </div>
+  </div>
+</header>
+
+<section class="bg-gradient-to-br from-branddeep to-brand text-white">
+  <div class="max-w-7xl mx-auto px-5 py-14">
+    <p class="text-xs font-semibold tracking-widest text-white/70">PREMIUM TUTOR MARKETPLACE</p>
+    <h1 class="font-heading font-extrabold text-3xl md:text-4xl mt-2">Choose your <span class="text-amber-300">category</span></h1>
+    <p class="text-white/80 mt-2 text-sm max-w-xl">See how many teachers are available in every curriculum, compare fees and book a trial class in a few clicks.</p>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 max-w-3xl" id="heroStats"></div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-5 py-10">
+  <div class="flex flex-wrap items-center gap-3 mb-6">
+    <input id="catSearch" type="search" placeholder="Search category…" class="border border-rule rounded-full px-5 py-2.5 text-sm w-full sm:w-72 focus:outline-none focus:ring-2 focus:ring-blue-300">
+    <select id="catSort" class="border border-rule rounded-full px-4 py-2.5 text-sm bg-white">
+      <option value="tutors">Most teachers</option><option value="rating">Top rated</option><option value="fee">Lowest fee</option><option value="jobs">Most open tuitions</option>
+    </select>
+    <a href="tuition-jobs.html" class="ml-auto border border-brand text-branddeep font-semibold rounded-full px-6 py-2.5 hover:bg-mint transition-colors text-sm">Browse all tuition jobs</a>
+  </div>
+  <div id="catGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</main>
+
+<!-- booking drawer -->
+<div id="drawer" class="hidden fixed inset-0 z-50 bg-black/50 items-end sm:items-center justify-center p-0 sm:p-4">
+  <div class="bg-white w-full sm:max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto">
+    <div class="sticky top-0 bg-white border-b border-rule px-6 py-4 flex items-center justify-between">
+      <div><div id="dTitle" class="font-heading font-bold text-lg"></div><div id="dSub" class="text-xs text-ink/50"></div></div>
+      <button id="dClose" class="text-2xl leading-none text-ink/50 hover:text-ink">×</button>
+    </div>
+    <div id="dBody" class="p-6 space-y-3"></div>
+  </div>
+</div>
+
+<footer class="bg-white border-t border-rule mt-8">
+  <div class="max-w-7xl mx-auto px-5 py-10 text-center text-xs text-ink/50">
+    © 2026 TutorConnect. All rights reserved.
+  </div>
+</footer>
+
+<script>
+const CATEGORY_ICONS = {
+  'Bangla Version': '📕',
+  'English Version': '📘',
+  'English Medium (Cambridge Curriculum)': '🎓',
+  'English Medium (Edexcel Curriculum)': '🏫',
+  'Madrasa Curriculum': '🕌',
+  'Religious Studies': '📿',
+  'Arts': '🎨',
+  'IELTS Preparation': '🗣️',
+  'Professional Growth & skill Development': '📈',
+};
+
+function renderSkeletons(n = 9) {
+  document.getElementById('catGrid').innerHTML = Array.from({ length: n }).map(() => `
+    <div class="bg-white border border-rule rounded-xl p-6 text-center">
+      <div class="w-14 h-14 rounded-full skeleton mx-auto"></div>
+      <div class="h-4 w-2/3 rounded skeleton mx-auto mt-4"></div>
+      <div class="h-6 w-1/3 rounded skeleton mx-auto mt-3"></div>
+    </div>`).join('');
+}
+
+const BADGE = { genius: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300 text-amber-900">★ Genius</span>', verified: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">✔ Verified</span>', new: '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">✦ New</span>' };
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const initials = (n) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+const hashS = (x) => { let h = 7; for (const c of x) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+const photo = (t, size = 44) => {
+  const h = hashS(t.name || 'x'), f = t.g === 'f';
+  const skin = ['#F2B48F', '#E9A47C', '#DC9A72', '#F6C7A4'][h % 4], hair = ['#1F1B2E', '#2B1B17', '#3B2A20'][(h >>> 3) % 3];
+  const shirt = ['#6366F1', '#F59E0B', '#10B981', '#EC4899', '#0EA5E9', '#8B5CF6'][(h >>> 5) % 6], bg = f ? '#FCE7F3' : '#DBEAFE';
+  const back = f ? `<path d="M27 50C22 18 78 18 73 50L76 82C66 90 34 90 24 82Z" fill="${hair}"/>` : '';
+  const top = f ? `<path d="M31 47C28 22 72 22 69 47C64 37 52 33 47 29C44 38 38 43 31 47Z" fill="${hair}"/>` : `<path d="M32 46C29 22 71 22 68 46C66 38 60 33 50 33C40 33 34 38 32 46Z" fill="${hair}"/>`;
+  return `<span class="inline-block rounded-full overflow-hidden align-middle" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100" width="${size}" height="${size}"><rect width="100" height="100" fill="${bg}"/>${back}<path d="M10 100C10 79 30 71 50 71C70 71 90 79 90 100Z" fill="${shirt}"/><rect x="43" y="58" width="14" height="18" rx="6" fill="${skin}"/><ellipse cx="50" cy="46" rx="17" ry="20" fill="${skin}"/>${top}<circle cx="43.5" cy="48" r="1.7" fill="#1F2937"/><circle cx="56.5" cy="48" r="1.7" fill="#1F2937"/><path d="M45 55.5Q50 60 55 55.5" stroke="#B4533F" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></span>`;
+};
+const bdt = (n) => '৳' + Number(n || 0).toLocaleString('en-US');
+
+let CATS = [];
+
+function categoryCard(c) {
+  const icon = CATEGORY_ICONS[c.category] || '📚';
+  const pct = c.tutors ? Math.round((c.bookable / c.tutors) * 100) : 0;
+  const stack = c.top.slice(0, 4).map((t) => `<span class="-ml-2 first:ml-0 ring-2 ring-white rounded-full inline-block">${photo(t, 30)}</span>`).join('');
+  return `
+    <div class="cat-card bg-white border border-rule rounded-2xl p-6 flex flex-col">
+      <div class="flex items-start justify-between">
+        <div class="w-14 h-14 rounded-2xl bg-mint flex items-center justify-center text-2xl">${icon}</div>
+        <div class="text-right"><div class="font-heading font-extrabold text-3xl text-brand leading-none">${c.tutors}</div><div class="text-[11px] text-ink/50">teachers available</div></div>
+      </div>
+      <div class="font-heading font-bold mt-4 text-[17px] leading-snug">${esc(c.category)}</div>
+      <div class="flex flex-wrap gap-1.5 mt-3">
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-700">✔ ${c.verified} verified</span>
+        ${c.genius ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300 text-amber-900">★ ${c.genius} genius</span>` : ''}
+        ${c.newTeachers ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-100 text-green-700">✦ ${c.newTeachers} new</span>` : ''}
+      </div>
+      <div class="mt-4 text-xs text-ink/60">
+        <div class="flex justify-between"><span>Open for booking</span><b class="text-ink">${c.bookable} (${pct}%)</b></div>
+        <div class="h-1.5 bg-mint rounded-full mt-1 overflow-hidden"><div class="h-full bg-brand rounded-full" style="width:${pct}%"></div></div>
+        <div class="flex justify-between mt-3"><span>Avg. fee</span><b class="text-ink">${c.tutors ? bdt(c.avgFee) + '/mo' : '—'}</b></div>
+        <div class="flex justify-between mt-1"><span>Avg. rating</span><b class="text-ink">${c.avgRating ? '★ ' + c.avgRating : '—'}</b></div>
+        <div class="flex justify-between mt-1"><span>Open tuition requests</span><b class="text-ink">${c.jobs}</b></div>
+      </div>
+      <div class="flex items-center mt-4 min-h-[30px]">${stack}</div>
+      <div class="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-rule">
+        <button data-book="${esc(c.category)}" class="bg-brand hover:bg-branddeep text-white text-sm font-semibold rounded-lg py-2.5 transition-colors">Book a teacher</button>
+        <a href="tuition-jobs.html?category=${encodeURIComponent(c.category)}" class="text-center border border-brand text-branddeep text-sm font-semibold rounded-lg py-2.5 hover:bg-mint transition-colors">View jobs</a>
+      </div>
+    </div>`;
+}
+
+function renderGrid() {
+  const q = document.getElementById('catSearch').value.trim().toLowerCase();
+  const sort = document.getElementById('catSort').value;
+  const by = { tutors: (a, b) => b.tutors - a.tutors, rating: (a, b) => b.avgRating - a.avgRating, fee: (a, b) => (a.avgFee || 1e9) - (b.avgFee || 1e9), jobs: (a, b) => b.jobs - a.jobs };
+  const list = CATS.filter((c) => c.category.toLowerCase().includes(q)).sort(by[sort]);
+  document.getElementById('catGrid').innerHTML = list.length ? list.map(categoryCard).join('') : '<p class="col-span-full text-center text-ink/50 py-10">No category matches your search.</p>';
+}
+
+const DR = { cat: '', ver: { page: 0, pages: 1 }, nw: { page: 0, pages: 1 } };
+function tutorRow(t) {
+  return `<div class="flex items-center gap-4 border border-rule rounded-xl p-4">
+    <a href="tutor-profile.html?id=${t.id}">${photo(t, 56)}</a>
+    <div class="flex-1 min-w-0">
+      <div class="font-semibold truncate">${esc(t.name)}</div>
+      <div class="text-xs text-ink/60 truncate">🎓 ${esc(t.edu || t.subject)}</div>
+      <div class="text-xs text-ink/60">${esc(t.subject)} · ${esc(t.location)} · ${t.reviews ? '★ ' + Number(t.rating).toFixed(1) + ' (' + t.reviews + ')' : 'New'}</div>
+      <div class="flex gap-1 mt-1">${(t.badges || []).map((b) => BADGE[b] || '').join('')}${t.promiseKept != null ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-violet-100 text-violet-800">🤝 Promise Kept: ${t.promiseKept}%</span>` : ''}</div>
+    </div>
+    <div class="text-right shrink-0">
+      <div class="font-bold text-branddeep">${bdt(t.fee)}<span class="text-xs text-ink/50">/mo</span></div>
+      <a href="tutor-profile.html?id=${t.id}#book" class="inline-block mt-1.5 bg-brand hover:bg-branddeep text-white text-xs font-semibold rounded-lg px-3 py-1.5">Request</a>
+    </div></div>`;
+}
+async function drawerLoad(kind) {
+  const st = DR[kind], box = document.getElementById(kind === 'ver' ? 'drVer' : 'drNew'), btn = document.getElementById(kind === 'ver' ? 'drVerMore' : 'drNewMore');
+  if (st.page >= st.pages) return;
+  btn.disabled = true;
+  try {
+    const q = new URLSearchParams({ category: DR.cat, verified: kind === 'ver' ? 'true' : 'false', sort: kind === 'ver' ? 'rating' : 'new', limit: 8, page: st.page + 1 });
+    const r = await fetch('/api/tutors?' + q).then((x) => x.json());
+    st.page += 1; st.pages = r.pages || 1;
+    if (st.page === 1 && !r.tutors.length) box.innerHTML = '<p class="text-center text-ink/50 py-3 text-sm">No teachers here yet.</p>';
+    else box.insertAdjacentHTML('beforeend', r.tutors.map(tutorRow).join(''));
+    document.getElementById(kind === 'ver' ? 'drVerN' : 'drNewN').textContent = r.count;
+  } catch (e) { box.innerHTML = '<p class="text-sm text-red-500">Could not load teachers.</p>'; }
+  btn.disabled = false; btn.hidden = st.page >= st.pages;
+}
+function openDrawer(name) {
+  const c = CATS.find((x) => x.category === name);
+  DR.cat = name; DR.ver = { page: 0, pages: 1 }; DR.nw = { page: 0, pages: 1 };
+  document.getElementById('dTitle').textContent = name;
+  document.getElementById('dSub').textContent = `${c.tutors} teachers · ${c.bookable} open for booking · avg ${bdt(c.avgFee)}/month`;
+  document.getElementById('dBody').innerHTML = `
+    <h4 class="font-heading font-bold">✔ Verified teachers <span id="drVerN" class="text-ink/50 font-normal text-sm"></span></h4>
+    <div id="drVer" class="space-y-3"></div><button id="drVerMore" hidden class="w-full border border-brand text-branddeep font-semibold rounded-lg py-2.5 hover:bg-mint">Load more</button>
+    <h4 class="font-heading font-bold pt-3">✦ New teachers <span id="drNewN" class="text-ink/50 font-normal text-sm"></span> <span class="text-xs font-normal text-ink/50">· verification pending</span></h4>
+    <div id="drNew" class="space-y-3"></div><button id="drNewMore" hidden class="w-full border border-brand text-branddeep font-semibold rounded-lg py-2.5 hover:bg-mint">Load more</button>`;
+  document.getElementById('drVerMore').onclick = () => drawerLoad('ver');
+  document.getElementById('drNewMore').onclick = () => drawerLoad('nw');
+  const d = document.getElementById('drawer'); d.classList.remove('hidden'); d.classList.add('flex');
+  drawerLoad('ver'); drawerLoad('nw');
+}
+function closeDrawer() { const d = document.getElementById('drawer'); d.classList.add('hidden'); d.classList.remove('flex'); }
+
+async function loadCategories() {
+  renderSkeletons();
+  try {
+    const [t, j] = await Promise.all([
+      fetch('/api/tutors/category-stats').then((r) => r.json()),
+      fetch('/api/tuition-jobs/categories/summary').then((r) => r.json()),
+    ]);
+    const jobs = Object.fromEntries((j.data || []).map((x) => [x.category, x.count]));
+    CATS = (t.data || []).map((c) => ({ ...c, jobs: jobs[c.category] || 0 }));
+    const tot = (k) => CATS.reduce((s, c) => s + c[k], 0);
+    document.getElementById('heroStats').innerHTML = [
+      [t.total, 'Teachers'], [tot('verified'), 'Verified'], [tot('genius'), 'Genius'], [tot('newTeachers'), 'New this month'],
+    ].map(([n, l]) => `<div class="bg-white/10 rounded-xl px-4 py-3"><div class="font-heading font-extrabold text-2xl">${n}</div><div class="text-xs text-white/70">${l}</div></div>`).join('');
+    renderGrid();
+  } catch (err) {
+    console.error('Failed to load categories', err);
+    document.getElementById('catGrid').innerHTML = `<p class="text-sm text-red-500 col-span-full text-center">Could not reach the backend. Run <b>npm run dev</b>, then <b>npm run seed:all</b>.</p>`;
+  }
+}
+
+document.getElementById('catSearch').addEventListener('input', renderGrid);
+document.getElementById('catSort').addEventListener('change', renderGrid);
+document.getElementById('catGrid').addEventListener('click', (e) => { const b = e.target.closest('[data-book]'); if (b) openDrawer(b.dataset.book); });
+document.getElementById('dClose').addEventListener('click', closeDrawer);
+document.getElementById('drawer').addEventListener('click', (e) => { if (e.target.id === 'drawer') closeDrawer(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+
+loadCategories();
+</script>
+</body>
+</html>

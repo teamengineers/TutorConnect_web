@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <title>Messages – TutorConnect</title>
+</head>
+<body data-page="chat">
+  <div class="app">
+    <aside class="sidebar" data-nav="auto" data-active="messages"></aside>
+    <div class="main">
+      <header class="topbar" data-topbar="auto"></header>
+      <main class="content">
+        <section class="card chat" id="chat">
+          <div class="chat-list">
+            <div class="chat-search" style="position:sticky;top:0"><div style="position:relative"><i data-icon="search"></i><input class="input" id="chatSearch" type="search" placeholder="Search" aria-label="Search conversations"></div></div>
+            <div id="contacts"></div>
+          </div>
+          <div class="chat-pane">
+            <div class="chat-head">
+              <button class="icon-btn chat-back" aria-label="Back to conversations"><i data-icon="chevleft"></i></button>
+              <span class="av" id="chatAvatar" style="--s:42px"></span>
+              <div><b id="chatName"></b><small id="chatStatus"></small></div>
+            </div>
+            <div class="messages" id="messages" aria-live="polite"></div>
+            <form class="composer" id="composer" autocomplete="off">
+              <input class="input" id="msgInput" type="text" placeholder="Type a message..." aria-label="Type a message">
+              <button class="send-btn" type="submit" aria-label="Send message"><i data-icon="send"></i></button>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div class="scrim"></div>
+    <script src="/socket.io/socket.io.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>

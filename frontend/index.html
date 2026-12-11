@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TutorConnect – Find the Perfect Tutor for a Brighter Future</title>
+  <meta name="description" content="Connect with verified tutors, compare fees and book trial classes on TutorConnect.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <header class="nav" data-navbar data-active="home"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Find the Perfect Tutor for a Brighter Future</h1>
+          <p class="lead">Quality education, personalized for you. Connect with verified tutors and achieve your goals.</p>
+
+          <form class="search-bar" id="heroSearch">
+            <div class="sb-field"><label for="hsSubject">Subject</label><select class="select" id="hsSubject"></select></div>
+            <div class="sb-field"><label for="hsLocation">Location</label><select class="select" id="hsLocation"></select></div>
+            <button class="btn btn-primary" type="submit">Search</button>
+          </form>
+
+          <ul class="trust">
+            <li><i data-icon="shieldcheck"></i>Verified Tutors</li>
+            <li><i data-icon="calendar"></i>Flexible Schedule</li>
+            <li><i data-icon="wallet"></i>Affordable Fees</li>
+            <li><i data-icon="shield"></i>Safe &amp; Secure</li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <span class="cap"><i data-icon="graduation"></i></span>
+          <span class="bulb"><i data-icon="bulb"></i></span>
+          <div class="script" aria-hidden="true">Learn<br>Grow<br>Succeed</div>
+          <svg class="hero-svg" viewBox="0 0 460 440" role="img" aria-label="Smiling student holding a book">
+            <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEAFE"/><stop offset="1" stop-color="#BFDBFE"/></linearGradient></defs>
+            <circle cx="235" cy="235" r="190" fill="url(#hg)"/>
+            <circle cx="70" cy="330" r="10" fill="#BFDBFE"/><circle cx="410" cy="120" r="7" fill="#FDE68A"/><circle cx="90" cy="120" r="5" fill="#93C5FD"/>
+            <path d="M150 190C140 70 320 70 310 190L322 332C280 364 180 364 138 332Z" fill="#1F1B2E"/>
+            <path d="M60 440C60 350 130 318 230 318C330 318 400 350 400 440Z" fill="#FBBF24"/>
+            <path d="M165 326 150 440h36l12-118z" fill="#F97316"/>
+            <path d="M295 326 310 440h-36l-12-118z" fill="#F97316"/>
+            <rect x="208" y="268" width="44" height="58" rx="20" fill="#E9A47C"/>
+            <ellipse cx="230" cy="200" rx="66" ry="76" fill="#F2B48F"/>
+            <path d="M162 196C156 110 306 108 300 196 284 152 248 140 230 126 218 156 188 178 162 196Z" fill="#1F1B2E"/>
+            <ellipse cx="205" cy="210" rx="5" ry="6.5" fill="#1F2937"/><ellipse cx="255" cy="210" rx="5" ry="6.5" fill="#1F2937"/>
+            <path d="M196 197Q205 191 214 197M246 197Q255 191 264 197" stroke="#1F1B2E" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="190" cy="232" r="9" fill="#F5A08A" opacity=".5"/><circle cx="270" cy="232" r="9" fill="#F5A08A" opacity=".5"/>
+            <path d="M208 240Q230 264 252 240Q230 248 208 240Z" fill="#fff" stroke="#B4533F" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="150" y="354" width="160" height="96" rx="10" fill="#2563EB"/>
+            <rect x="162" y="364" width="136" height="8" rx="4" fill="#60A5FA"/>
+            <ellipse cx="160" cy="386" rx="20" ry="16" fill="#F2B48F"/><ellipse cx="300" cy="386" rx="20" ry="16" fill="#F2B48F"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="popH">
+      <div class="section-head"><h2 id="popH">Popular Tutors</h2><a class="link" href="tutors.html">View All</a></div>
+      <div class="grid-4" id="popular"></div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <div class="section-head"><h2>Why families choose TutorConnect</h2></div>
+        <div class="about-grid">
+          <div class="card about-item"><div class="ico"><i data-icon="shieldcheck"></i></div><h3>Verified tutors</h3><p>Every tutor's identity, qualification and certificates are checked before the Verified badge appears.</p></div>
+          <div class="card about-item"><div class="ico"><i data-icon="zap"></i></div><h3>Smart matching</h3><p>Tell us the subject, class, area, budget and time. We rank tutors by how well they fit.</p></div>
+          <div class="card about-item"><div class="ico"><i data-icon="card"></i></div><h3>Simple, secure payments</h3><p>Pay with bKash, Nagad or card. The fee and platform commission are shown before you pay.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container"><span>© 2026 TutorConnect</span><span>Tutor Marketplace – university project</span></div></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages.js"></script>
+</body>
+</html>
